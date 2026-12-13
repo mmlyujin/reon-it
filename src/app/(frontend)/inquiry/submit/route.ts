@@ -3,6 +3,7 @@ import { after } from 'next/server'
 import { parseSubmission } from '@/lib/inquiry/parseSubmission'
 import { hitDbLimits, hitIpLimit } from '@/lib/inquiry/rateLimit'
 import { LIMITS } from '@/lib/inquiry/rules'
+import { absoluteBaseURL, allowedOrigins } from '@/lib/origins'
 import { getInquiryFormRules, getPayloadClient } from '@/lib/payload'
 
 /**
@@ -16,16 +17,6 @@ type Body =
   | { ok: false; message: string; errors?: Record<string, string> }
 
 const json = (body: Body, status = 200) => Response.json(body, { status })
-
-/** 운영 도메인 + Vercel 미리보기 주소 */
-const allowedOrigins = (): string[] =>
-  [
-    process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000',
-    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null,
-    process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : null,
-  ]
-    .filter((u): u is string => Boolean(u))
-    .map((u) => new URL(u).origin)
 
 const clientIp = (req: Request): string | null =>
   req.headers.get('x-real-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null
@@ -154,7 +145,7 @@ async function notifyAdmin(id: number, type: string, name: string, phone: string
     const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
     const to = settings.company?.email
     if (!to) return
-    const base = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+    const base = absoluteBaseURL()
     await payload.sendEmail({
       to,
       subject: `[리온IT] 새 ${type === 'business' ? '기업' : ''} 견적 신청 — ${name}`,

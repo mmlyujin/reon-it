@@ -17,6 +17,7 @@ import { PriceItems } from './collections/PriceItems'
 import { Reviews } from './collections/Reviews'
 import { Users } from './collections/Users'
 import { InquiryForm } from './globals/InquiryForm'
+import { allowedOrigins, configuredServerURL } from './lib/origins'
 import { Navigation } from './globals/Navigation'
 import { migrations } from './migrations'
 import { SiteSettings } from './globals/SiteSettings'
@@ -24,7 +25,8 @@ import { SiteSettings } from './globals/SiteSettings'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+const serverURL = configuredServerURL()
+const origins = allowedOrigins()
 
 // 운영 환경: S3 호환 저장소(Supabase Storage)에 파일 저장.
 // 환경변수가 없으면(로컬 개발) 프로젝트 폴더에 저장.
@@ -51,8 +53,8 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   // 사용하지 않는 GraphQL API는 꺼서 공격 경로를 줄여요
   graphQL: { disable: true },
-  cors: [serverURL],
-  csrf: [serverURL],
+  cors: origins,
+  csrf: origins,
   upload: {
     limits: { fileSize: 10 * 1024 * 1024 }, // 파일당 10MB
   },
@@ -60,7 +62,12 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '' },
+    pool: {
+      connectionString: process.env.DATABASE_URL || '',
+      // Supabase 풀러는 연결 수가 정해져 있어서, 서버 하나가 여는 연결을 적게 유지해요
+      max: Number(process.env.DB_POOL_MAX || 5),
+      idleTimeoutMillis: 10_000,
+    },
     // 운영(Vercel) 시작 시 마이그레이션 자동 적용. 로컬 개발은 스키마 자동 동기화(push)
     prodMigrations: migrations,
   }),

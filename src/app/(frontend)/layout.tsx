@@ -4,6 +4,7 @@ import React from 'react'
 import { QuickMenu } from '@/components/layout/QuickMenu'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { absoluteBaseURL } from '@/lib/origins'
 import { getSiteSettings } from '@/lib/payload'
 
 import './styles.css'
@@ -13,11 +14,13 @@ export const revalidate = 600
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSiteSettings()
-  const base = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  const base = absoluteBaseURL()
   return {
     metadataBase: new URL(base),
     title: { default: s.defaultTitle || s.siteName, template: `%s | ${s.siteName}` },
     description: s.defaultDescription || undefined,
+    // 오픈 전(SITE_NOINDEX=1)에는 검색엔진이 수집하지 않게 해요
+    robots: process.env.SITE_NOINDEX === '1' ? { index: false, follow: false } : undefined,
     verification: s.naverSiteVerification ? { other: { 'naver-site-verification': s.naverSiteVerification } } : undefined,
   }
 }
