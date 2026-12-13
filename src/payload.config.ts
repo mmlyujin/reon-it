@@ -1,34 +1,83 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
+import { ko } from '@payloadcms/translations/languages/ko'
 import path from 'path'
 import { buildConfig } from 'payload'
-import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { fileURLToPath } from 'url'
 
-import { Users } from './collections/Users'
+import { Faqs } from './collections/Faqs'
+import { Guides } from './collections/Guides'
+import { Inquiries } from './collections/Inquiries'
+import { InquiryPhotos } from './collections/InquiryPhotos'
 import { Media } from './collections/Media'
+import { Notices } from './collections/Notices'
+import { PriceItems } from './collections/PriceItems'
+import { Reviews } from './collections/Reviews'
+import { Users } from './collections/Users'
+import { InquiryForm } from './globals/InquiryForm'
+import { migrations } from './migrations'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+
+// 운영 환경: S3 호환 저장소(Supabase Storage)에 파일 저장.
+// 환경변수가 없으면(로컬 개발) 프로젝트 폴더에 저장.
+const useS3 = Boolean(process.env.S3_BUCKET)
+
 export default buildConfig({
+  serverURL,
   admin: {
     user: Users.slug,
-    importMap: {
-      baseDir: path.resolve(dirname),
-    },
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: ' | 리온IT 관리자' },
   },
-  collections: [Users, Media],
+  i18n: {
+    supportedLanguages: { ko },
+    fallbackLanguage: 'ko',
+  },
+  collections: [Inquiries, InquiryPhotos, PriceItems, Reviews, Guides, Notices, Faqs, Media, Users],
+  globals: [SiteSettings, InquiryForm],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
+  // 사용하지 않는 GraphQL API는 꺼서 공격 경로를 줄여요
+  graphQL: { disable: true },
+  cors: [serverURL],
+  csrf: [serverURL],
+  upload: {
+    limits: { fileSize: 10 * 1024 * 1024 }, // 파일당 10MB
+  },
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
-    pool: {
-      connectionString: process.env.DATABASE_URL || '',
-    },
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // 운영(Vercel) 시작 시 마이그레이션 자동 적용. 로컬 개발은 스키마 자동 동기화(push)
+    prodMigrations: migrations,
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    s3Storage({
+      enabled: useS3,
+      collections: {
+        media: true,
+        // 문의 사진은 Payload를 거쳐서만 내려받게 해서 관리자 권한 검사를 유지해요
+        'inquiry-photos': true,
+      },
+      bucket: process.env.S3_BUCKET || '',
+      config: {
+        endpoint: process.env.S3_ENDPOINT,
+        region: process.env.S3_REGION || 'ap-northeast-2',
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+        },
+      },
+    }),
+  ],
 })

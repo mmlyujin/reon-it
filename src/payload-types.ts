@@ -67,8 +67,15 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    inquiries: Inquiry;
+    'inquiry-photos': InquiryPhoto;
+    'price-items': PriceItem;
+    reviews: Review;
+    guides: Guide;
+    notices: Notice;
+    faqs: Faq;
     media: Media;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -76,19 +83,32 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
+    'inquiry-photos': InquiryPhotosSelect<false> | InquiryPhotosSelect<true>;
+    'price-items': PriceItemsSelect<false> | PriceItemsSelect<true>;
+    reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    guides: GuidesSelect<false> | GuidesSelect<true>;
+    notices: NoticesSelect<false> | NoticesSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+    'inquiry-form': InquiryForm;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'inquiry-form': InquiryFormSelect<false> | InquiryFormSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -119,10 +139,274 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiries".
+ */
+export interface Inquiry {
+  id: number;
+  type: 'personal' | 'business';
+  status: 'received' | 'quoted' | 'pickup' | 'inspecting' | 'finalQuote' | 'paid' | 'onHold' | 'cancelled' | 'returned';
+  name: string;
+  phone: string;
+  region?: string | null;
+  business?: {
+    companyName?: string | null;
+    quantity?: number | null;
+    needTaxInvoice?: boolean | null;
+    needErasureCert?: boolean | null;
+  };
+  modelName?: string | null;
+  condition?: string | null;
+  accessories?: string | null;
+  preferredMethod?: string | null;
+  photos?: (number | InquiryPhoto)[] | null;
+  message?: string | null;
+  estimatedPrice?: number | null;
+  finalPrice?: number | null;
+  adminMemo?: string | null;
+  consent?: {
+    requiredAgreed?: boolean | null;
+    optionalAgreed?: boolean | null;
+    agreedAt?: string | null;
+    textSnapshot?: string | null;
+  };
+  /**
+   * 입금 완료·취소·반송이 되면 자동 기록돼요. 3개월 뒤 문의와 사진이 자동 삭제돼요.
+   */
+  completedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry-photos".
+ */
+export interface InquiryPhoto {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "price-items".
+ */
+export interface PriceItem {
+  id: number;
+  category: 'laptop' | 'macbook' | 'tablet' | 'desktop' | 'monitor' | 'gpu' | 'parts';
+  manufacturer: string;
+  modelName: string;
+  spec?: string | null;
+  /**
+   * 고객이 다르게 검색할 만한 이름. 예: 그램, gram, 엘지그램
+   */
+  searchKeywords?: string | null;
+  priceMin?: number | null;
+  priceMax: number;
+  note?: string | null;
+  isPublished?: boolean | null;
+  /**
+   * 작은 숫자가 먼저 보여요.
+   */
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews".
+ */
+export interface Review {
+  id: number;
+  /**
+   * 예: 광주 광산구 LG 그램 15인치 3대 출장 매입
+   */
+  title: string;
+  thumbnail: number | Media;
+  modelName?: string | null;
+  region?: string | null;
+  quantity?: number | null;
+  tradeDate: string;
+  price?: number | null;
+  showPrice?: boolean | null;
+  photos?: (number | Media)[] | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * 비워두면 제목으로 자동 생성돼요. 예: 광주-그램-출장-매입
+   */
+  slug?: string | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * 이미지를 설명하는 짧은 문장. 검색 노출과 접근성에 쓰여요.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides".
+ */
+export interface Guide {
+  id: number;
+  title: string;
+  excerpt?: string | null;
+  coverImage?: (number | null) | Media;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  publishedAt?: string | null;
+  /**
+   * 비워두면 제목으로 자동 생성돼요. 예: 광주-그램-출장-매입
+   */
+  slug?: string | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notices".
+ */
+export interface Notice {
+  id: number;
+  title: string;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  pinned?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: string;
+  category?: ('general' | 'price' | 'method' | 'rejection' | 'data' | 'business') | null;
+  isPublished?: boolean | null;
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
+  name?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -145,29 +429,10 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: string;
-  alt: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +449,48 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'inquiries';
+        value: number | Inquiry;
+      } | null)
+    | ({
+        relationTo: 'inquiry-photos';
+        value: number | InquiryPhoto;
+      } | null)
+    | ({
+        relationTo: 'price-items';
+        value: number | PriceItem;
+      } | null)
+    | ({
+        relationTo: 'reviews';
+        value: number | Review;
+      } | null)
+    | ({
+        relationTo: 'guides';
+        value: number | Guide;
+      } | null)
+    | ({
+        relationTo: 'notices';
+        value: number | Notice;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +500,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,7 +523,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -238,26 +531,163 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "inquiries_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface InquiriesSelect<T extends boolean = true> {
+  type?: T;
+  status?: T;
+  name?: T;
+  phone?: T;
+  region?: T;
+  business?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
+        companyName?: T;
+        quantity?: T;
+        needTaxInvoice?: T;
+        needErasureCert?: T;
       };
+  modelName?: T;
+  condition?: T;
+  accessories?: T;
+  preferredMethod?: T;
+  photos?: T;
+  message?: T;
+  estimatedPrice?: T;
+  finalPrice?: T;
+  adminMemo?: T;
+  consent?:
+    | T
+    | {
+        requiredAgreed?: T;
+        optionalAgreed?: T;
+        agreedAt?: T;
+        textSnapshot?: T;
+      };
+  completedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry-photos_select".
+ */
+export interface InquiryPhotosSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "price-items_select".
+ */
+export interface PriceItemsSelect<T extends boolean = true> {
+  category?: T;
+  manufacturer?: T;
+  modelName?: T;
+  spec?: T;
+  searchKeywords?: T;
+  priceMin?: T;
+  priceMax?: T;
+  note?: T;
+  isPublished?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "reviews_select".
+ */
+export interface ReviewsSelect<T extends boolean = true> {
+  title?: T;
+  thumbnail?: T;
+  modelName?: T;
+  region?: T;
+  quantity?: T;
+  tradeDate?: T;
+  price?: T;
+  showPrice?: T;
+  photos?: T;
+  body?: T;
+  slug?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides_select".
+ */
+export interface GuidesSelect<T extends boolean = true> {
+  title?: T;
+  excerpt?: T;
+  coverImage?: T;
+  body?: T;
+  publishedAt?: T;
+  slug?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notices_select".
+ */
+export interface NoticesSelect<T extends boolean = true> {
+  title?: T;
+  body?: T;
+  pinned?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  category?: T;
+  isPublished?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -276,6 +706,64 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +804,160 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  siteName: string;
+  logo?: (number | null) | Media;
+  phone?: string | null;
+  contactHours?: string | null;
+  kakaoChannelUrl?: string | null;
+  visitHours?: string | null;
+  company?: {
+    name?: string | null;
+    ceo?: string | null;
+    bizNumber?: string | null;
+    address?: string | null;
+    privacyOfficer?: string | null;
+    email?: string | null;
+  };
+  quickMenu?: ('kakao' | 'phone' | 'inquiry' | 'price')[] | null;
+  stats?: {
+    /**
+     * 실제 수치가 쌓인 뒤에 켜주세요.
+     */
+    show?: boolean | null;
+    totalUnits?: number | null;
+    totalDeals?: number | null;
+    businessDeals?: number | null;
+  };
+  banners?:
+    | {
+        title: string;
+        subtitle?: string | null;
+        image?: (number | null) | Media;
+        linkLabel?: string | null;
+        linkUrl?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  defaultTitle?: string | null;
+  defaultDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  /**
+   * 예: G-XXXXXXX
+   */
+  gaMeasurementId?: string | null;
+  naverAnalyticsId?: string | null;
+  naverSiteVerification?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * ⚠️ 항목의 필수/선택을 바꾸면 아래 개인정보 동의 문구의 "필수 수집 항목"도 같이 고쳐주세요.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry-form".
+ */
+export interface InquiryForm {
+  id: number;
+  region?: ('required' | 'optional' | 'hidden') | null;
+  modelName?: ('required' | 'optional' | 'hidden') | null;
+  condition?: ('required' | 'optional' | 'hidden') | null;
+  accessories?: ('required' | 'optional' | 'hidden') | null;
+  photos?: ('required' | 'optional' | 'hidden') | null;
+  preferredMethod?: ('required' | 'optional' | 'hidden') | null;
+  message?: ('required' | 'optional' | 'hidden') | null;
+  maxPhotos?: number | null;
+  methods?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  consentText: string;
+  completionMessage?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  logo?: T;
+  phone?: T;
+  contactHours?: T;
+  kakaoChannelUrl?: T;
+  visitHours?: T;
+  company?:
+    | T
+    | {
+        name?: T;
+        ceo?: T;
+        bizNumber?: T;
+        address?: T;
+        privacyOfficer?: T;
+        email?: T;
+      };
+  quickMenu?: T;
+  stats?:
+    | T
+    | {
+        show?: T;
+        totalUnits?: T;
+        totalDeals?: T;
+        businessDeals?: T;
+      };
+  banners?:
+    | T
+    | {
+        title?: T;
+        subtitle?: T;
+        image?: T;
+        linkLabel?: T;
+        linkUrl?: T;
+        id?: T;
+      };
+  defaultTitle?: T;
+  defaultDescription?: T;
+  ogImage?: T;
+  gaMeasurementId?: T;
+  naverAnalyticsId?: T;
+  naverSiteVerification?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "inquiry-form_select".
+ */
+export interface InquiryFormSelect<T extends boolean = true> {
+  region?: T;
+  modelName?: T;
+  condition?: T;
+  accessories?: T;
+  photos?: T;
+  preferredMethod?: T;
+  message?: T;
+  maxPhotos?: T;
+  methods?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  consentText?: T;
+  completionMessage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
