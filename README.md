@@ -9,8 +9,12 @@
 
 ## 로컬 실행
 
+필요한 버전: **Node 26** (`.nvmrc`), **pnpm 10** (`packageManager`). pnpm 12 이상은 지원하지 않아요.
+
 ```bash
-cp .env.example .env   # 값 채우기
+nvm use                       # Node 26
+npm install -g pnpm@10        # pnpm 10 고정
+cp .env.example .env          # DATABASE_URL, PAYLOAD_SECRET 채우기
 pnpm install
 pnpm dev               # http://localhost:3000/admin 에서 첫 관리자 계정 생성
 ```
