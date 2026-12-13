@@ -21,7 +21,9 @@ export async function SiteHeader() {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logo.url} alt={logo.alt || settings.siteName} />
           ) : (
-            settings.siteName
+            // 관리자 화면에서 로고를 따로 올리지 않았으면 기본 로고를 써요
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src="/brand/logo-header.webp" alt={settings.siteName} width={522} height={160} />
           )}
         </Link>
 

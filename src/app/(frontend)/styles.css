@@ -5,12 +5,14 @@
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 
 :root {
-  --green-900: #0f3d24;
-  --green-700: #17693c;
-  --green-600: #1b7d47;
-  --green-50: #eef7f1;
-  --ink: #16191d;
-  --ink-2: #3d434b;
+  /* 로고 색 기반. 로고 형광 초록(--accent)은 흰 배경 대비가 낮아 글자·버튼엔 쓰지 않고 포인트로만 써요 */
+  --accent: #37f16a;
+  --green-900: #0e6225; /* 버튼 눌렀을 때 · 흰 글씨 대비 7.5 */
+  --green-700: #10702a; /* 기본 버튼 · 흰 글씨 대비 6.2 */
+  --green-600: #127d2f;
+  --green-50: #edfbf1;
+  --ink: #223138; /* 로고 글자색 */
+  --ink-2: #48555c;
   --line: #d9dee3;
   --bg: #ffffff;
   --bg-2: #f5f7f8;
@@ -146,6 +148,7 @@ h3 {
   z-index: 50;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 -3px 0 -1px var(--accent);
 }
 
 .site-header__inner {
@@ -167,6 +170,12 @@ h3 {
   display: block;
   height: 40px;
   width: auto;
+}
+
+@media (max-width: 400px) {
+  .site-logo img {
+    height: 34px;
+  }
 }
 
 .gnb {

@@ -42,8 +42,16 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' | 리온IT 관리자' },
+    meta: {
+      titleSuffix: ' | 리온IT 관리자',
+      icons: [{ rel: 'icon', type: 'image/png', url: '/brand/icon.png' }],
+    },
     components: {
+      // 로그인 화면 로고와 왼쪽 위 아이콘을 리온IT 로고로
+      graphics: {
+        Logo: '/components/admin/Logo#AdminLogo',
+        Icon: '/components/admin/Icon#AdminIcon',
+      },
       // 오른쪽 위 '사이트 보기' 버튼 (모든 관리자 화면에 표시)
       actions: ['/components/admin/ViewSiteButton#ViewSiteButton'],
     },
