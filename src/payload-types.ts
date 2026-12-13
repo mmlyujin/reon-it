@@ -102,10 +102,12 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    navigation: Navigation;
     'site-settings': SiteSetting;
     'inquiry-form': InquiryForm;
   };
   globalsSelect: {
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'inquiry-form': InquiryFormSelect<false> | InquiryFormSelect<true>;
   };
@@ -806,6 +808,57 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * 메뉴 이름·순서·링크를 바꿀 수 있어요. 새 페이지가 필요하면 개발자에게 요청해 주세요.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  /**
+   * 40~50대 고객이 보기 쉽게 5개 이내를 추천해요.
+   */
+  mainMenu?:
+    | {
+        label: string;
+        /**
+         * 예: /prices, /purchase#process, https://pf.kakao.com/..., tel:01023922216
+         */
+        href: string;
+        children?:
+          | {
+              label: string;
+              /**
+               * 예: /prices, /purchase#process, https://pf.kakao.com/..., tel:01023922216
+               */
+              href: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    label?: string | null;
+    /**
+     * 예: /prices, /purchase#process, https://pf.kakao.com/..., tel:01023922216
+     */
+    href: string;
+  };
+  footerLinks?:
+    | {
+        label: string;
+        /**
+         * 예: /prices, /purchase#process, https://pf.kakao.com/..., tel:01023922216
+         */
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -883,6 +936,42 @@ export interface InquiryForm {
   completionMessage?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  mainMenu?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        children?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  footerLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

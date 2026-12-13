@@ -1,6 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
+import { revalidateSite } from '../hooks/revalidateSite'
 
 const usage = (name: string, label: string, defaultValue: 'required' | 'optional' | 'hidden'): Field => ({
   name,
@@ -46,6 +47,7 @@ export const InquiryForm: GlobalConfig = {
       '⚠️ 항목의 필수/선택을 바꾸면 아래 개인정보 동의 문구의 "필수 수집 항목"도 같이 고쳐주세요.',
   },
   access: { read: anyone, update: authenticated },
+  hooks: { afterChange: [revalidateSite] },
   fields: [
     {
       type: 'tabs',

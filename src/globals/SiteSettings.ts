@@ -1,6 +1,8 @@
 import type { GlobalConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
+import { validateHref } from '../fields/link'
+import { revalidateSite } from '../hooks/revalidateSite'
 
 /**
  * 사이트 전체 설정 — 로고, 연락처, 사업자 정보, 퀵메뉴, 실적 수치, 배너, 검색 노출.
@@ -11,6 +13,7 @@ export const SiteSettings: GlobalConfig = {
   label: '사이트 설정',
   admin: { group: '설정' },
   access: { read: anyone, update: authenticated },
+  hooks: { afterChange: [revalidateSite] },
   fields: [
     {
       type: 'tabs',
@@ -27,7 +30,7 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'contactHours', label: '상담 가능 시간', type: 'text', defaultValue: '24시간 문의 가능' },
               ],
             },
-            { name: 'kakaoChannelUrl', label: '카카오톡 채널 주소', type: 'text' },
+            { name: 'kakaoChannelUrl', label: '카카오톡 채널 주소', type: 'text', validate: validateHref },
             { name: 'visitHours', label: '매장 방문 운영시간', type: 'text', defaultValue: '평일 오전 10시 ~ 오후 7시 (사전 예약)' },
           ],
         },
@@ -117,7 +120,7 @@ export const SiteSettings: GlobalConfig = {
                 { name: 'subtitle', label: '부제목', type: 'text' },
                 { name: 'image', label: '이미지', type: 'upload', relationTo: 'media' },
                 { name: 'linkLabel', label: '버튼 문구', type: 'text' },
-                { name: 'linkUrl', label: '버튼 링크', type: 'text' },
+                { name: 'linkUrl', label: '버튼 링크', type: 'text', validate: validateHref },
               ],
             },
           ],

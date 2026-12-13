@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
+import { revalidateSiteOnChange, revalidateSiteOnDelete } from '../hooks/revalidateSite'
 
 /**
  * 사이트에 공개되는 이미지 (로고, 배너, 후기·가이드 사진).
@@ -10,6 +11,7 @@ export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: '이미지', plural: '이미지' },
   admin: { group: '콘텐츠' },
+  hooks: { afterChange: [revalidateSiteOnChange], afterDelete: [revalidateSiteOnDelete] },
   access: {
     read: anyone,
     create: authenticated,

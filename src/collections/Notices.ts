@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated, publishedOrAuthenticated } from '../access'
+import { revalidateSiteOnChange, revalidateSiteOnDelete } from '../hooks/revalidateSite'
 
 export const Notices: CollectionConfig = {
   slug: 'notices',
@@ -12,6 +13,7 @@ export const Notices: CollectionConfig = {
   },
   defaultSort: '-createdAt',
   versions: { drafts: true },
+  hooks: { afterChange: [revalidateSiteOnChange], afterDelete: [revalidateSiteOnDelete] },
   access: {
     read: publishedOrAuthenticated,
     create: authenticated,

@@ -17,6 +17,7 @@ import { PriceItems } from './collections/PriceItems'
 import { Reviews } from './collections/Reviews'
 import { Users } from './collections/Users'
 import { InquiryForm } from './globals/InquiryForm'
+import { Navigation } from './globals/Navigation'
 import { migrations } from './migrations'
 import { SiteSettings } from './globals/SiteSettings'
 
@@ -41,7 +42,7 @@ export default buildConfig({
     fallbackLanguage: 'ko',
   },
   collections: [Inquiries, InquiryPhotos, PriceItems, Reviews, Guides, Notices, Faqs, Media, Users],
-  globals: [SiteSettings, InquiryForm],
+  globals: [Navigation, SiteSettings, InquiryForm],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   // 사용하지 않는 GraphQL API는 꺼서 공격 경로를 줄여요

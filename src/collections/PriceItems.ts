@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated, visibleOrAuthenticated } from '../access'
+import { revalidateSiteOnChange, revalidateSiteOnDelete } from '../hooks/revalidateSite'
 
 export const PRICE_CATEGORIES = [
   { label: '노트북', value: 'laptop' },
@@ -26,6 +27,7 @@ export const PriceItems: CollectionConfig = {
     listSearchableFields: ['modelName', 'manufacturer', 'spec', 'searchKeywords'],
   },
   defaultSort: 'sortOrder',
+  hooks: { afterChange: [revalidateSiteOnChange], afterDelete: [revalidateSiteOnDelete] },
   access: {
     read: visibleOrAuthenticated,
     create: authenticated,

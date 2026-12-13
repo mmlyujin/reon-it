@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated, publishedOrAuthenticated } from '../access'
+import { revalidateSiteOnChange, revalidateSiteOnDelete } from '../hooks/revalidateSite'
 import { seoFields } from '../fields/seo'
 import { slugField } from '../fields/slug'
 
@@ -15,6 +16,7 @@ export const Guides: CollectionConfig = {
   },
   defaultSort: '-publishedAt',
   versions: { drafts: true },
+  hooks: { afterChange: [revalidateSiteOnChange], afterDelete: [revalidateSiteOnDelete] },
   access: {
     read: publishedOrAuthenticated,
     create: authenticated,

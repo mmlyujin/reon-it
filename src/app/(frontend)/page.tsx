@@ -1,59 +1,40 @@
-import { headers as getHeaders } from 'next/headers.js'
-import Image from 'next/image'
-import { getPayload } from 'payload'
-import React from 'react'
-import { fileURLToPath } from 'url'
+import Link from 'next/link'
 
-import config from '@/payload.config'
-import './styles.css'
+import { Placeholder } from '@/components/PageHead'
+import { getSiteSettings } from '@/lib/payload'
 
 export default async function HomePage() {
-  const headers = await getHeaders()
-  const payloadConfig = await config
-  const payload = await getPayload({ config: payloadConfig })
-  const { user } = await payload.auth({ headers })
-
-  const fileURL = `vscode://file/${fileURLToPath(import.meta.url)}`
+  const settings = await getSiteSettings()
+  const tel = settings.phone?.replace(/[^0-9]/g, '')
 
   return (
-    <div className="home">
-      <div className="content">
-        <picture>
-          <source srcSet="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg" />
-          <Image
-            alt="Payload Logo"
-            height={65}
-            src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-favicon.svg"
-            width={65}
-          />
-        </picture>
-        {!user && <h1>Welcome to your new project.</h1>}
-        {user && <h1>Welcome back, {user.email}</h1>}
-        <div className="links">
-          <a
-            className="admin"
-            href={payloadConfig.routes.admin}
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Go to admin panel
-          </a>
-          <a
-            className="docs"
-            href="https://payloadcms.com/docs"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Documentation
-          </a>
+    <>
+      <section className="page-head" style={{ padding: '56px 0' }}>
+        <div className="container">
+          <h1>
+            중고 노트북·IT기기,
+            <br />
+            리온IT가 제값에 매입해요
+          </h1>
+          <p>모델명과 사진만 보내주시면 예상 매입가를 빠르게 알려드려요. 고장·파손 제품도 상담 가능해요.</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 24 }}>
+            <Link href="/inquiry" className="btn btn-primary">
+              견적 신청하기
+            </Link>
+            <Link href="/prices" className="btn btn-outline">
+              매입 시세 보기
+            </Link>
+            {tel && (
+              <a href={`tel:${tel}`} className="btn btn-outline">
+                전화 {settings.phone}
+              </a>
+            )}
+          </div>
         </div>
+      </section>
+      <div className="container">
+        <Placeholder>홈 화면 섹션 구성(와이어프레임)이 확정되면 채워질 자리예요.</Placeholder>
       </div>
-      <div className="footer">
-        <p>Update this page by editing</p>
-        <a className="codeLink" href={fileURL}>
-          <code>app/(frontend)/page.tsx</code>
-        </a>
-      </div>
-    </div>
+    </>
   )
 }

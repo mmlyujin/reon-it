@@ -19,7 +19,8 @@ export const InquiryPhotos: CollectionConfig = {
   },
   fields: [],
   upload: {
-    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'],
+    // HEIC는 서버 이미지 처리기(sharp)가 읽지 못해서, 브라우저에서 JPG로 바꿔 올려요
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
     formatOptions: { format: 'webp', options: { quality: 80 } },
     resizeOptions: { width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true },
     imageSizes: [{ name: 'thumbnail', width: 400 }],

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { authenticated, visibleOrAuthenticated } from '../access'
+import { revalidateSiteOnChange, revalidateSiteOnDelete } from '../hooks/revalidateSite'
 
 export const Faqs: CollectionConfig = {
   slug: 'faqs',
@@ -11,6 +12,7 @@ export const Faqs: CollectionConfig = {
     defaultColumns: ['question', 'category', 'sortOrder', 'isPublished'],
   },
   defaultSort: 'sortOrder',
+  hooks: { afterChange: [revalidateSiteOnChange], afterDelete: [revalidateSiteOnDelete] },
   access: {
     read: visibleOrAuthenticated,
     create: authenticated,
