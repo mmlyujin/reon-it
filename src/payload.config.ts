@@ -36,6 +36,10 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' | 리온IT 관리자' },
+    components: {
+      // 오른쪽 위 '사이트 보기' 버튼 (모든 관리자 화면에 표시)
+      actions: ['/components/admin/ViewSiteButton#ViewSiteButton'],
+    },
   },
   i18n: {
     supportedLanguages: { ko },
