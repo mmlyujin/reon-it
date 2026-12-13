@@ -431,6 +431,22 @@ main {
   margin: 0;
 }
 
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.site-footer .footer-admin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
 /* ───────── 화면 고정 퀵메뉴 ───────── */
 .quick-menu {
   position: fixed;

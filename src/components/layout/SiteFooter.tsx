@@ -28,7 +28,14 @@ export async function SiteFooter() {
         </ul>
         <div className="footer-info">
           <p>{info.join(' · ')}</p>
-          <p>© {new Date().getFullYear()} {c.name || settings.siteName}</p>
+          <p className="footer-bottom">
+            <span>© {new Date().getFullYear()} {c.name || settings.siteName}</span>
+            {/* 관리자 전용 — 고객이 회원가입이 필요하다고 오해하지 않도록 상단이 아닌 하단에 작게 둬요 */}
+            {/* prefetch 끔: 방문자 화면에서 관리자 화면 코드를 미리 내려받지 않게 */}
+            <Link href="/admin" prefetch={false} className="footer-admin" rel="nofollow">
+              관리자 로그인
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
