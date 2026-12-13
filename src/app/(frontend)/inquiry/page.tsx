@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { InquiryForm } from '@/components/inquiry/InquiryForm'
 import { PageHead } from '@/components/PageHead'
-import { getInquiryFormRules, getSiteSettings } from '@/lib/payload'
+import { getInquiryFormRules } from '@/lib/payload'
 
 export const metadata: Metadata = {
   title: '견적 신청',
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 type Props = { searchParams: Promise<{ type?: string; model?: string }> }
 
 export default async function InquiryPage({ searchParams }: Props) {
-  const [{ type, model }, rules, settings] = await Promise.all([searchParams, getInquiryFormRules(), getSiteSettings()])
+  const [{ type, model }, rules] = await Promise.all([searchParams, getInquiryFormRules()])
 
   return (
     <>
@@ -22,7 +22,6 @@ export default async function InquiryPage({ searchParams }: Props) {
           rules={rules}
           defaultType={type === 'business' ? 'business' : 'personal'}
           defaultModel={typeof model === 'string' ? model.slice(0, 100) : ''}
-          kakaoUrl={settings.kakaoChannelUrl}
         />
       </div>
     </>

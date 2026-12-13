@@ -54,6 +54,8 @@ export default buildConfig({
       },
       // 오른쪽 위 '사이트 보기' 버튼 (모든 관리자 화면에 표시)
       actions: ['/components/admin/ViewSiteButton#ViewSiteButton'],
+      // 상세 화면 맨 위 '‹ 목록으로' 버튼
+      header: ['/components/admin/BackToList#BackToList'],
     },
   },
   i18n: {

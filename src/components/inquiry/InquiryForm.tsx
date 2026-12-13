@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { FIELD_LABELS, formatPhoneInput, LIMITS, type ConfigurableField, type InquiryFormRules } from '@/lib/inquiry/rules'
@@ -13,15 +13,15 @@ type Props = {
   defaultModel?: string
   /** 기업 매입 페이지처럼 유형을 고정할 때 */
   lockType?: boolean
-  kakaoUrl?: string | null
 }
 
 type Photo = { id: string; file: File; preview: string }
 
 const TEXT_OPTIONAL_FIELDS: ConfigurableField[] = ['region', 'modelName', 'condition', 'accessories', 'message']
 
-export function InquiryForm({ rules, defaultType = 'personal', defaultModel = '', lockType = false, kakaoUrl }: Props) {
+export function InquiryForm({ rules, defaultType = 'personal', defaultModel = '', lockType = false }: Props) {
   const uid = useId()
+  const router = useRouter()
   const formRef = useRef<HTMLFormElement>(null)
   const [type, setType] = useState<'personal' | 'business'>(defaultType)
   const [phone, setPhone] = useState('')
@@ -30,7 +30,6 @@ export function InquiryForm({ rules, defaultType = 'personal', defaultModel = ''
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [alert, setAlert] = useState('')
   const [submitting, setSubmitting] = useState(false)
-  const [done, setDone] = useState<string | null>(null)
   const startedAt = useRef(0)
 
   useEffect(() => {
@@ -162,8 +161,8 @@ export function InquiryForm({ rules, defaultType = 'personal', defaultModel = ''
         | { ok: false; message: string; errors?: Record<string, string> }
         | null
       if (body?.ok) {
-        setDone(body.message)
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        // 완료 화면은 별도 주소 — 다시 '견적 신청'을 누르면 새 신청서가 열려요
+        router.push('/inquiry/complete')
         return
       }
       const serverErrs = body && !body.ok ? (body.errors ?? {}) : {}
@@ -175,25 +174,6 @@ export function InquiryForm({ rules, defaultType = 'personal', defaultModel = ''
     } finally {
       setSubmitting(false)
     }
-  }
-
-  if (done) {
-    return (
-      <div className="form-done" role="status">
-        <h2>신청이 접수되었어요</h2>
-        <p>{done}</p>
-        <div className="actions">
-          <Link href="/" className="btn btn-outline">
-            홈으로
-          </Link>
-          {kakaoUrl && (
-            <a href={kakaoUrl} className="btn btn-kakao" target="_blank" rel="noopener noreferrer">
-              카톡으로 바로 상담
-            </a>
-          )}
-        </div>
-      </div>
-    )
   }
 
   return (

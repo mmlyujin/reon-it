@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { InquiryForm } from '@/components/inquiry/InquiryForm'
 import { PageHead } from '@/components/PageHead'
-import { getInquiryFormRules, getSiteSettings } from '@/lib/payload'
+import { getInquiryFormRules } from '@/lib/payload'
 
 export const metadata: Metadata = {
   title: '기업·기관 매입',
@@ -17,7 +17,7 @@ const POINTS = [
 ]
 
 export default async function BusinessPage() {
-  const [rules, settings] = await Promise.all([getInquiryFormRules(), getSiteSettings()])
+  const rules = await getInquiryFormRules()
 
   return (
     <>
@@ -35,7 +35,7 @@ export default async function BusinessPage() {
         </section>
         <section className="section" aria-labelledby="business-form-title">
           <h2 id="business-form-title">대량 매입 문의</h2>
-          <InquiryForm rules={rules} defaultType="business" lockType kakaoUrl={settings.kakaoChannelUrl} />
+          <InquiryForm rules={rules} defaultType="business" lockType />
         </section>
       </div>
     </>

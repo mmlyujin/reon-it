@@ -824,7 +824,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Navigation {
   id: number;
   /**
-   * 40~50대 고객이 보기 쉽게 5개 이내를 추천해요.
+   * 보기 쉽게 5개 이내를 추천해요.
    */
   mainMenu?:
     | {

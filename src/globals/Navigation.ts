@@ -23,7 +23,7 @@ export const Navigation: GlobalConfig = {
       label: '상단 메뉴',
       type: 'array',
       maxRows: 7,
-      admin: { description: '40~50대 고객이 보기 쉽게 5개 이내를 추천해요.' },
+      admin: { description: '보기 쉽게 5개 이내를 추천해요.' },
       defaultValue: [
         {
           label: '매입 안내',
