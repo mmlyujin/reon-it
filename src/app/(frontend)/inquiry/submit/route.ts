@@ -125,7 +125,14 @@ export async function POST(request: Request) {
 
     return json({ ok: true, message: rules.completionMessage })
   } catch (err) {
-    payload.logger.error({ err }, '견적 신청 저장 실패')
+    // Vercel 로그에서 한 줄로 원인이 보이도록 핵심만 기록 (개인정보·키는 남기지 않음)
+    const e = err as { name?: string; message?: string; Code?: string; $metadata?: { httpStatusCode?: number } }
+    console.error(
+      `[견적 신청 저장 실패] ${e?.name ?? 'Error'}: ${e?.message ?? String(err)}` +
+        (e?.Code ? ` | S3 코드: ${e.Code}` : '') +
+        (e?.$metadata?.httpStatusCode ? ` | HTTP ${e.$metadata.httpStatusCode}` : '') +
+        ` | 사진 ${data.photos.length}장 중 ${photoIds.length}장 저장됨`,
+    )
     if (photoIds.length > 0) {
       await payload
         .delete({ collection: 'inquiry-photos', where: { id: { in: photoIds } }, overrideAccess: true })

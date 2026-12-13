@@ -85,6 +85,10 @@ export default buildConfig({
         endpoint: process.env.S3_ENDPOINT,
         region: process.env.S3_REGION || 'ap-northeast-2',
         forcePathStyle: true,
+        // 최신 AWS SDK는 업로드마다 새 방식의 체크섬을 붙이는데,
+        // Supabase 같은 S3 호환 저장소는 이를 거부할 수 있어 '꼭 필요할 때만'으로 바꿔요
+        requestChecksumCalculation: 'WHEN_REQUIRED',
+        responseChecksumValidation: 'WHEN_REQUIRED',
         credentials: {
           accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
           secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
