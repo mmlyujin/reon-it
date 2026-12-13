@@ -32,6 +32,11 @@ const origins = allowedOrigins()
 // 환경변수가 없으면(로컬 개발) 프로젝트 폴더에 저장.
 const useS3 = Boolean(process.env.S3_BUCKET)
 
+// Vercel 서버는 파일을 쓸 수 없어서 S3 설정이 없으면 업로드가 전부 실패해요. 원인을 바로 알 수 있게 경고를 남겨요
+if (process.env.VERCEL && !useS3) {
+  console.error('[설정 오류] S3_BUCKET 환경변수가 없어요. Vercel에서는 사진·이미지 업로드가 실패해요.')
+}
+
 export default buildConfig({
   serverURL,
   admin: {
@@ -50,6 +55,8 @@ export default buildConfig({
   collections: [Inquiries, InquiryPhotos, PriceItems, Reviews, Guides, Notices, Faqs, Media, Users],
   globals: [Navigation, SiteSettings, InquiryForm],
   editor: lexicalEditor(),
+  // Vercel 로그에서 에러가 여러 줄로 쪼개지지 않게, 운영에서는 한 줄(JSON)로 기록해요
+  logger: process.env.VERCEL ? { options: { level: 'info' } } : undefined,
   secret: process.env.PAYLOAD_SECRET || '',
   // 사용하지 않는 GraphQL API는 꺼서 공격 경로를 줄여요
   graphQL: { disable: true },

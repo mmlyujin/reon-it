@@ -184,6 +184,7 @@ export interface Inquiry {
  */
 export interface InquiryPhoto {
   id: number;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -286,6 +287,7 @@ export interface Media {
    * 이미지를 설명하는 짧은 문장. 검색 노출과 접근성에 쓰여요.
    */
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -575,6 +577,7 @@ export interface InquiriesSelect<T extends boolean = true> {
  * via the `definition` "inquiry-photos_select".
  */
 export interface InquiryPhotosSelect<T extends boolean = true> {
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -697,6 +700,7 @@ export interface FaqsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
