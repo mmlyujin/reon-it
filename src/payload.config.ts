@@ -82,6 +82,8 @@ export default buildConfig({
   plugins: [
     s3Storage({
       enabled: useS3,
+      // S3를 켜든 끄든 DB 구조를 똑같이 유지 (로컬·운영 마이그레이션 차이 방지)
+      alwaysInsertFields: true,
       collections: {
         media: true,
         // 문의 사진은 Payload를 거쳐서만 내려받게 해서 관리자 권한 검사를 유지해요

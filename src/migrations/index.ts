@@ -1,5 +1,6 @@
 import * as migration_20261213_074224_initial from './20261213_074224_initial';
 import * as migration_20261213_075617_navigation from './20261213_075617_navigation';
+import * as migration_20261213_135912_storage_fields from './20261213_135912_storage_fields';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261213_075617_navigation.up,
     down: migration_20261213_075617_navigation.down,
-    name: '20261213_075617_navigation'
+    name: '20261213_075617_navigation',
+  },
+  {
+    up: migration_20261213_135912_storage_fields.up,
+    down: migration_20261213_135912_storage_fields.down,
+    name: '20261213_135912_storage_fields'
   },
 ];
