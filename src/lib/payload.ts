@@ -34,3 +34,16 @@ export const getInquiryFormRules = cache(async (): Promise<InquiryFormRules> => 
     completionMessage: g.completionMessage ?? '견적 신청이 접수되었습니다.',
   }
 })
+
+/** 홈에 보여줄 최신 매입 후기 (게시된 것만) */
+export const getLatestReviews = cache(async (limit = 4) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'reviews',
+    where: { _status: { equals: 'published' } },
+    sort: '-tradeDate',
+    limit,
+    depth: 1,
+  })
+  return res.docs
+})

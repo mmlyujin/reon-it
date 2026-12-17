@@ -873,6 +873,9 @@ export interface Navigation {
 export interface SiteSetting {
   id: number;
   siteName: string;
+  /**
+   * 상단·하단이 어두운 바탕이라 밝은 글자 로고를 올려주세요. 비우면 기본 로고를 써요.
+   */
   logo?: (number | null) | Media;
   phone?: string | null;
   contactHours?: string | null;
@@ -896,6 +899,14 @@ export interface SiteSetting {
     totalDeals?: number | null;
     businessDeals?: number | null;
   };
+  /**
+   * 실제 재고·검수 사진을 추천해요. 비우면 전원 버튼 그래픽이 보여요.
+   */
+  homeImage?: (number | null) | Media;
+  /**
+   * 대량 매입 현장 사진을 추천해요. 비우면 어두운 바탕만 보여요.
+   */
+  businessHeroImage?: (number | null) | Media;
   banners?:
     | {
         title: string;
@@ -1011,6 +1022,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         totalDeals?: T;
         businessDeals?: T;
       };
+  homeImage?: T;
+  businessHeroImage?: T;
   banners?:
     | T
     | {

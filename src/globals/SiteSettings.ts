@@ -22,7 +22,13 @@ export const SiteSettings: GlobalConfig = {
           label: '기본 정보',
           fields: [
             { name: 'siteName', label: '사이트 이름', type: 'text', defaultValue: '리온IT', required: true },
-            { name: 'logo', label: '로고', type: 'upload', relationTo: 'media' },
+            {
+              name: 'logo',
+              label: '로고 (어두운 바탕용)',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { description: '상단·하단이 어두운 바탕이라 밝은 글자 로고를 올려주세요. 비우면 기본 로고를 써요.' },
+            },
             {
               type: 'row',
               fields: [
@@ -104,6 +110,25 @@ export const SiteSettings: GlobalConfig = {
                   ],
                 },
               ],
+            },
+          ],
+        },
+        {
+          label: '페이지 사진',
+          fields: [
+            {
+              name: 'homeImage',
+              label: '홈 · 매입 품목 옆 사진',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { description: '실제 재고·검수 사진을 추천해요. 비우면 전원 버튼 그래픽이 보여요.' },
+            },
+            {
+              name: 'businessHeroImage',
+              label: '기업·기관 매입 첫 화면 사진',
+              type: 'upload',
+              relationTo: 'media',
+              admin: { description: '대량 매입 현장 사진을 추천해요. 비우면 어두운 바탕만 보여요.' },
             },
           ],
         },

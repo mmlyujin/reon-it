@@ -4,6 +4,7 @@ import React from 'react'
 import { QuickMenu } from '@/components/layout/QuickMenu'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { RevealObserver } from '@/components/RevealObserver'
 import { absoluteBaseURL } from '@/lib/origins'
 import { getSiteSettings } from '@/lib/payload'
 
@@ -28,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#ffffff',
+  themeColor: '#0f171b',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <SiteFooter />
         <QuickMenu />
+        <RevealObserver />
       </body>
     </html>
   )

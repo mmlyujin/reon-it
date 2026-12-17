@@ -23,7 +23,7 @@ export async function SiteHeader() {
           ) : (
             // 관리자 화면에서 로고를 따로 올리지 않았으면 기본 로고를 써요
             // eslint-disable-next-line @next/next/no-img-element
-            <img src="/brand/logo-header.webp" alt={settings.siteName} width={522} height={160} />
+            <img src="/brand/logo-dark-header.webp" alt={settings.siteName} width={418} height={128} />
           )}
         </Link>
 
@@ -47,13 +47,17 @@ export async function SiteHeader() {
         </nav>
 
         {cta && (
-          <Link href={cta.href!} className="btn btn-primary header-cta">
+          <Link href={cta.href!} className="btn btn-neon header-cta">
             {cta.label}
           </Link>
         )}
 
         <MobileNav>
-          <summary aria-label="메뉴 열기">메뉴</summary>
+          <summary aria-label="메뉴 열기">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </summary>
           <nav className="mobile-nav__panel" aria-label="모바일 메뉴">
             <ul>
               {menu.map((item) => (
@@ -73,7 +77,7 @@ export async function SiteHeader() {
             </ul>
             {cta && (
               <p>
-                <Link href={cta.href!} className="btn btn-primary" style={{ width: '100%' }}>
+                <Link href={cta.href!} className="btn btn-neon" style={{ width: '100%' }}>
                   {cta.label}
                 </Link>
               </p>

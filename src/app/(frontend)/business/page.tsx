@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 
 import { InquiryForm } from '@/components/inquiry/InquiryForm'
 import { PageHead } from '@/components/PageHead'
-import { getInquiryFormRules } from '@/lib/payload'
+import type { Media } from '@/payload-types'
+import { getInquiryFormRules, getSiteSettings } from '@/lib/payload'
 
 export const metadata: Metadata = {
   title: '기업·기관 매입',
@@ -17,16 +18,27 @@ const POINTS = [
 ]
 
 export default async function BusinessPage() {
-  const rules = await getInquiryFormRules()
+  const [rules, settings] = await Promise.all([getInquiryFormRules(), getSiteSettings()])
+  const hero = typeof settings.businessHeroImage === 'object' ? (settings.businessHeroImage as Media | null) : null
 
   return (
     <>
-      <PageHead title="기업·기관 매입" description="기업·학교·관공서 IT자산을 안전하게 일괄 매입해요." />
+      <PageHead
+        variant="photo"
+        title="IT 자산 정리, 한 번에 안전하게"
+        description="기업·학교·관공서 대량 매입. 세금계산서와 데이터 삭제 확인서까지."
+        crumbs={[{ label: '홈', href: '/' }, { label: '기업·기관 매입' }]}
+        imageUrl={hero?.sizes?.hero?.url || hero?.url}
+      >
+        <a href="#business-form-title" className="btn btn-neon btn-lg">
+          대량 매입 문의
+        </a>
+      </PageHead>
       <div className="container">
         <section className="section">
           <ul className="card-grid">
             {POINTS.map((p) => (
-              <li key={p.title} className="card">
+              <li key={p.title} className="card reveal">
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
               </li>

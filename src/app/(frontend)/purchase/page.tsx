@@ -39,13 +39,22 @@ const REJECTIONS = [
 export default function PurchasePage() {
   return (
     <>
-      <PageHead title="매입 안내" description="상담부터 입금까지, 리온IT 매입 과정을 한눈에 확인하세요." />
+      <PageHead
+        title="매입 안내"
+        description="상담부터 입금까지, 리온IT 매입 과정을 한눈에 확인하세요."
+        tabs={[
+          { label: '매입 절차', href: '#process' },
+          { label: '매입 방식', href: '#methods' },
+          { label: '매입 품목', href: '#items' },
+          { label: '매입 불가 기준', href: '#rejection' },
+        ]}
+      />
       <div className="container">
         <section id="process" className="section" aria-labelledby="process-title">
           <h2 id="process-title">매입 절차</h2>
           <ol className="steps">
             {STEPS.map((s) => (
-              <li key={s.title}>
+              <li key={s.title} className="reveal">
                 <div>
                   <h3 style={{ margin: 0 }}>{s.title}</h3>
                   <p style={{ margin: 0 }}>{s.text}</p>
@@ -64,7 +73,7 @@ export default function PurchasePage() {
           <h2 id="methods-title">매입 방식</h2>
           <ul className="card-grid">
             {METHODS.map((m) => (
-              <li key={m.title} className="card">
+              <li key={m.title} className="card reveal">
                 <h3>{m.title}</h3>
                 <p>{m.text}</p>
               </li>
@@ -75,11 +84,9 @@ export default function PurchasePage() {
         <section id="items" className="section" aria-labelledby="items-title">
           <h2 id="items-title">매입 품목</h2>
           <p>브랜드·연식 제한 없이 상담해 드려요. 고장·파손 제품도 상담 가능해요.</p>
-          <ul className="card-grid">
+          <ul className="chips">
             {ITEMS.map((item) => (
-              <li key={item} className="card">
-                <h3 style={{ margin: 0 }}>{item}</h3>
-              </li>
+              <li key={item}>{item}</li>
             ))}
           </ul>
         </section>
@@ -97,8 +104,8 @@ export default function PurchasePage() {
           </p>
         </section>
 
-        <p>
-          <Link href="/inquiry" className="btn btn-primary">
+        <p className="section--tight">
+          <Link href="/inquiry" className="btn btn-primary btn-lg">
             지금 견적 신청하기
           </Link>
         </p>
