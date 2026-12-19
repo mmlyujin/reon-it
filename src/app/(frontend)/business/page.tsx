@@ -30,11 +30,11 @@ export default async function BusinessPage() {
         crumbs={[{ label: '홈', href: '/' }, { label: '기업·기관 매입' }]}
         imageUrl={hero?.sizes?.hero?.url || hero?.url}
       >
-        <a href="#business-form-title" className="btn btn-neon btn-lg">
+        <a href="#business-form-title" className="btn btn-primary btn-lg">
           대량 매입 문의
         </a>
       </PageHead>
-      <div className="container">
+      <div className="container-site">
         <section className="section">
           <ul className="card-grid">
             {POINTS.map((p) => (

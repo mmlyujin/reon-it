@@ -49,7 +49,7 @@ export default function PurchasePage() {
           { label: '매입 불가 기준', href: '#rejection' },
         ]}
       />
-      <div className="container">
+      <div className="container-site">
         <section id="process" className="section" aria-labelledby="process-title">
           <h2 id="process-title">매입 절차</h2>
           <ol className="steps">

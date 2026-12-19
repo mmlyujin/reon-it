@@ -1,24 +1,54 @@
 import Link from 'next/link'
 
-import { PowerGraphic } from '@/components/PowerGraphic'
+import { ButtonLink } from '@/components/ui/Button'
+import { GlassBackdrop } from '@/components/ui/GlassBackdrop'
+import {
+  ArrowUpRight,
+  BoltIcon,
+  BoxIcon,
+  BuildingIcon,
+  CarIcon,
+  ChatIcon,
+  ChevronRight,
+  ChipIcon,
+  DesktopIcon,
+  LaptopIcon,
+  ShieldIcon,
+  StoreIcon,
+  TabletIcon,
+} from '@/components/ui/Icons'
+import { Grid, MoreLink, Section, SectionHeader } from '@/components/ui/Section'
 import type { Media } from '@/payload-types'
 import { getLatestReviews, getSiteSettings } from '@/lib/payload'
 
 /*
- * 홈 (B안 · Power ON). 문구는 클라이언트 체크리스트 답변 기반 초안이에요.
+ * 홈 — 문구는 클라이언트 체크리스트 답변 기반 초안이에요. (리온IT 검토 후 확정)
+ * 기기 카드의 image는 실제 제품 사진을 받으면 /public/devices/ 경로로 넣어요.
  */
+const DEVICES = [
+  { title: '노트북 · 맥북', text: '삼성 · LG · 애플 · 그 외 브랜드', href: '/prices?type=laptop', Icon: LaptopIcon, image: undefined as string | undefined },
+  { title: '태블릿 · 아이패드', text: '기종과 상태에 맞게 가격 확인', href: '/prices?type=tablet', Icon: TabletIcon, image: undefined },
+  { title: '데스크톱 · 모니터', text: '사무실 정리도 한 번에', href: '/prices?type=desktop', Icon: DesktopIcon, image: undefined },
+  { title: '부품', text: '그래픽카드 · RAM · SSD', href: '/prices?type=parts', Icon: ChipIcon, image: undefined },
+]
+
+const METHODS = [
+  { title: '출장 매입', text: '지역·수량에 따라 직접 찾아가요', Icon: CarIcon },
+  { title: '택배 매입', text: '전국 어디서나, 기본 택배비는 리온IT 부담', Icon: BoxIcon },
+  { title: '방문 매입', text: '예약 후 매장에서 바로', Icon: StoreIcon },
+  { title: '퀵 매입', text: '급할 때, 비용은 미리 협의', Icon: BoltIcon },
+]
+
 const STEPS = [
   { title: '사진 찍어 보내기', text: '모델명과 사진만 있으면 돼요. 신청서·카톡·전화 모두 가능해요.' },
-  { title: '예상 견적 → 검수', text: '출장·택배·방문·퀵으로 받고, 제품 상태를 꼼꼼히 확인해요.' },
+  { title: '예상 견적 → 검수', text: '정한 방법으로 제품을 받고, 상태를 꼼꼼히 확인해요.' },
   { title: '동의하면 당일 입금', text: '최종 금액에 동의하셔야 확정돼요. 동의하지 않으면 반송해 드려요.' },
 ]
 
-const ITEMS = ['노트북', '맥북', '태블릿·아이패드', '데스크톱', '모니터', '그래픽카드', 'RAM·SSD']
-
-const BIZ = [
-  { title: '일괄 매입', text: '사무실 이전·장비 교체로 생긴 노트북, 데스크톱, 모니터를 한 번에.' },
-  { title: '증빙 처리', text: '거래 유형에 맞게 세금계산서와 관련 증빙을 지원해요.' },
-  { title: '데이터 삭제 확인서', text: '실제 삭제 작업을 한 제품에 한해 발급해요.' },
+const LINKS = [
+  { title: '기업·기관 대량 매입', text: '세금계산서와 데이터 삭제 확인서까지', href: '/business', Icon: BuildingIcon },
+  { title: '데이터 삭제 안내', text: '개인정보가 남지 않도록 안전하게', href: '/purchase/data-erasure', Icon: ShieldIcon },
+  { title: '자주 묻는 질문', text: '매입 전에 궁금한 점을 확인하세요', href: '/support/faq', Icon: ChatIcon },
 ]
 
 const formatDate = (iso?: string | null) => {
@@ -34,174 +64,211 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="home-hero">
-        <PowerGraphic />
-        <div className="container home-hero__inner">
-          <div className="home-hero__copy">
-            <p className="eyebrow eyebrow--neon" style={{ margin: 0, letterSpacing: '0.06em' }}>
-              RE:ON — 다시 켜다
-            </p>
-            <h1>
-              멈춘 노트북에
-              <br />
-              다시 전원을.
-            </h1>
-            <p className="home-hero__lead">
-              서랍 속 노트북·태블릿·데스크톱, 고장 난 제품까지. 리온IT가 제값에 매입해요.
-            </p>
-            <div className="actions">
-              <Link href="/inquiry" className="btn btn-neon btn-lg">
-                무료 견적 받기
-              </Link>
-              <Link href="/prices" className="btn btn-ghost-light btn-lg">
-                매입 시세 보기
-              </Link>
-            </div>
+      {/* ───── 첫 화면 ───── */}
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-ice via-[#f3f8ff] to-white">
+        <GlassBackdrop className="-z-10" />
+        <div className="container-site flex min-h-[34rem] flex-col justify-center pt-16 pb-32 md:min-h-[40rem] md:pt-24 md:pb-40">
+          <p className="mb-5 text-sm font-bold tracking-[0.2em] text-accent">RE:ON · 다시 켜다</p>
+          <h1 className="m-0 text-5xl leading-[1.1] md:text-7xl">
+            멈춘 노트북에
+            <br />
+            <span className="mt-3 inline-block rounded-full bg-ink-950 px-5 pt-1 pb-2 text-white md:px-8 md:pb-3">
+              다시 <span className="text-go">전원</span>을.
+            </span>
+          </h1>
+          <p className="mt-7 mb-0 max-w-xl text-lg text-ink-700 md:text-xl">
+            서랍 속 노트북·태블릿·데스크톱, 고장 난 제품까지.
+            <br className="hidden sm:block" /> 실제 시세 기준으로 리온IT가 제값에 매입해요.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <ButtonLink href="/inquiry" size="lg">
+              무료 견적 받기
+            </ButtonLink>
+            <ButtonLink href="/prices" variant="outline" size="lg">
+              매입 시세 보기
+            </ButtonLink>
           </div>
         </div>
       </section>
 
-      <section className="quick-search">
-        <div className="container">
-          <div className="quick-search__card">
-            <div className="quick-search__head">
-              <h2>예상 매입가 바로 확인</h2>
-              <p>모델명 일부만 입력해도 돼요</p>
+      {/* ───── 시세 바로 검색 (첫 화면에 걸쳐 떠 있는 카드) ───── */}
+      <div className="relative z-10 -mt-20 md:-mt-24">
+        <div className="container-site">
+          <div className="grid grid-cols-1 gap-5 rounded-card border border-white bg-white/90 p-6 shadow-float backdrop-blur-xl md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-8">
+            <div>
+              <h2 className="m-0 text-2xl">예상 매입가 바로 확인</h2>
+              <p className="mt-1 mb-0 text-base text-ink-500">모델명 일부만 입력해도 돼요</p>
             </div>
             <form className="search-form" action="/prices" method="get" role="search">
               <label htmlFor="home-search" className="sr-only">
                 모델명 검색
               </label>
               <input id="home-search" name="q" type="search" placeholder="예: 그램 15, 맥북 에어" autoComplete="off" />
-              <button type="submit" className="btn btn-primary">
+              <button type="submit" className="btn btn-dark">
                 시세 검색
               </button>
             </form>
           </div>
         </div>
-      </section>
+      </div>
 
-      <section className="section">
-        <div className="container">
-          <h2 className="reveal" style={{ textAlign: 'center', margin: '0 0 48px' }}>
-            세 단계면 끝나요
-          </h2>
-          <ol className="big-steps">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="reveal" style={{ transitionDelay: `${i * 0.1}s` }}>
-                <span className="num">{i + 1}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container split">
-          <div className="split__text reveal">
-            <h2>
-              브랜드·연식 상관없이
-              <br />
-              무엇이든 물어보세요
-            </h2>
-            <p>고장·파손 제품도 상태에 따라 따로 견적을 드려요.</p>
-            <ul className="chips">
-              {ITEMS.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div className={`home-photo reveal${homeImage?.url ? '' : ' home-photo--empty'}`}>
-            {homeImage?.url ? (
-              // 관리자 화면 '사이트 설정 > 페이지 사진'에서 바꾸는 사진
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={homeImage.sizes?.card?.url || homeImage.url} alt={homeImage.alt || '리온IT 매입 제품'} />
-            ) : (
-              <PowerGraphic />
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--gray">
-        <div className="container biz-grid">
-          <div className="reveal">
-            <h2>
-              기업·기관
-              <br />
-              대량 매입
-            </h2>
-            <Link href="/business" className="btn btn-primary">
-              기업 매입 문의
-            </Link>
-          </div>
-          {BIZ.map((b, i) => (
-            <div key={b.title} className="reveal" style={{ transitionDelay: `${(i + 1) * 0.08}s` }}>
-              <strong>{b.title}</strong>
-              <p>{b.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {reviews.length > 0 && (
-        <section className="section">
-          <div className="container">
-            <div className="section-head reveal">
-              <h2>실제 매입 사례</h2>
-              <Link href="/reviews" style={{ fontWeight: 700 }}>
-                전체 보기 →
+      {/* ───── 어떤 기기를 파시나요? ───── */}
+      <Section aria-labelledby="devices-title">
+        <SectionHeader id="devices-title" title="어떤 기기를 파시나요?" action={<MoreLink href="/purchase#items">매입 품목 전체</MoreLink>} />
+        <Grid cols={4} mobileCols={2}>
+          {DEVICES.map(({ title, text, href, Icon, image }, i) => (
+            <li key={title} className="reveal" style={{ transitionDelay: `${i * 0.06}s` }}>
+              <Link
+                href={href}
+                className="group flex h-full flex-col rounded-card border border-line bg-white p-4 no-underline transition hover:-translate-y-1 hover:border-sky hover:shadow-float md:p-6"
+              >
+                <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br from-ice to-white">
+                  {image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={image} alt="" className="max-h-[85%] w-auto object-contain" />
+                  ) : (
+                    <Icon className="size-20 text-accent md:size-24" />
+                  )}
+                </div>
+                <div className="mt-4 flex items-end justify-between gap-2 md:mt-6">
+                  <div>
+                    <h3 className="m-0 text-lg md:text-xl">{title}</h3>
+                    <p className="mt-1 mb-0 text-sm text-ink-500 md:text-base">{text}</p>
+                  </div>
+                  <ChevronRight className="mb-1 size-5 shrink-0 text-ink-400 transition group-hover:translate-x-0.5 group-hover:text-ink-950" />
+                </div>
               </Link>
-            </div>
-            <ul className="review-grid">
-              {reviews.map((r, i) => {
-                const thumb = typeof r.thumbnail === 'object' ? (r.thumbnail as Media) : null
-                return (
-                  <li key={r.id} className="review-card reveal" style={{ transitionDelay: `${i * 0.08}s` }}>
-                    <Link href="/reviews">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={thumb?.sizes?.card?.url || thumb?.url || ''} alt={thumb?.alt || r.title} loading="lazy" />
-                      <p className="meta">
-                        {formatDate(r.tradeDate)}
-                        {r.region ? ` · ${r.region}` : ''}
-                      </p>
-                      <h3>{r.title}</h3>
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
+            </li>
+          ))}
+        </Grid>
+        <p className="mt-8 mb-0 text-center">
+          <Link href="/inquiry" className="inline-flex items-center gap-1 text-base font-bold text-ink-700 no-underline hover:text-ink-950">
+            고장·파손 제품, 그 외 IT기기도 상담해 드려요 <ChevronRight className="size-4" />
+          </Link>
+        </p>
+      </Section>
+
+      {/* ───── 매입 방식 + 절차 ───── */}
+      <Section tone="mist" aria-labelledby="methods-title">
+        <SectionHeader
+          id="methods-title"
+          eyebrow="HOW TO SELL"
+          title="편한 방법으로 파세요"
+          description="출장·택배·방문·퀵, 상황에 맞게 골라 주세요."
+          action={<MoreLink href="/purchase#methods">매입 안내</MoreLink>}
+        />
+        <Grid cols={4} mobileCols={2}>
+          {METHODS.map(({ title, text, Icon }, i) => (
+            <li key={title} className="reveal rounded-card bg-white p-5 md:p-7" style={{ transitionDelay: `${i * 0.06}s` }}>
+              <span className="flex size-16 items-center justify-center rounded-2xl bg-ice text-accent">
+                <Icon className="size-10" />
+              </span>
+              <h3 className="mt-5 mb-1 text-lg md:text-xl">{title}</h3>
+              <p className="m-0 text-sm text-ink-500 md:text-base">{text}</p>
+            </li>
+          ))}
+        </Grid>
+
+        <ol className="m-0 mt-10 grid list-none gap-4 p-0 md:mt-14 md:grid-cols-3 md:gap-6">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="reveal relative rounded-card border border-line bg-white p-6 md:p-8">
+              <span className="text-5xl font-bold text-sky md:text-6xl">0{i + 1}</span>
+              <h3 className="mt-3 mb-1">{s.title}</h3>
+              <p className="m-0 text-base text-ink-500">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* ───── 매입 품목 + 사진 ───── */}
+      {homeImage?.url && (
+        <Section>
+          <div className="overflow-hidden rounded-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={homeImage.sizes?.hero?.url || homeImage.url} alt={homeImage.alt || '리온IT 매입 제품'} className="aspect-[21/9] w-full object-cover" />
           </div>
-        </section>
+        </Section>
       )}
 
-      <section className="cta-band">
-        <div className="container">
-          <div className="cta-band__copy reveal">
-            <span className="cta-band__ring" aria-hidden="true" />
-            <div>
-              <h2>지금 견적, 다시 ON.</h2>
-              <p>
-                {settings.contactHours || '24시간 문의 가능'}
-                {settings.phone ? ` · ${settings.phone}` : ''}
-              </p>
+      {/* ───── 매입 후기 ───── */}
+      {reviews.length > 0 && (
+        <Section aria-labelledby="reviews-title">
+          <SectionHeader id="reviews-title" eyebrow="REVIEWS" title="실제 매입 사례" action={<MoreLink href="/reviews">전체 보기</MoreLink>} />
+          <Grid cols={4} mobileCols={2}>
+            {reviews.map((r, i) => {
+              const thumb = typeof r.thumbnail === 'object' ? (r.thumbnail as Media) : null
+              return (
+                <li key={r.id} className="reveal" style={{ transitionDelay: `${i * 0.06}s` }}>
+                  <Link href="/reviews" className="group block no-underline">
+                    <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-ice">
+                      {thumb?.url && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={thumb.sizes?.card?.url || thumb.url} alt={thumb.alt || r.title} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-105" />
+                      )}
+                    </div>
+                    <p className="mt-3 mb-1 text-sm text-ink-500">
+                      {formatDate(r.tradeDate)}
+                      {r.region ? ` · ${r.region}` : ''}
+                    </p>
+                    <h3 className="m-0 text-lg text-ink-950">{r.title}</h3>
+                  </Link>
+                </li>
+              )
+            })}
+          </Grid>
+        </Section>
+      )}
+
+      {/* ───── 바로가기 3칸 ───── */}
+      <Section space="sm" className="pb-16 md:pb-24">
+        <Grid cols={3}>
+          {LINKS.map(({ title, text, href, Icon }) => (
+            <li key={title} className="reveal">
+              <Link
+                href={href}
+                className="group relative flex h-full flex-col overflow-hidden rounded-card bg-gradient-to-br from-ice via-[#f2f7ff] to-white p-7 no-underline transition hover:shadow-float md:p-8"
+              >
+                <span className="absolute top-6 right-6 flex size-11 items-center justify-center rounded-full bg-accent text-white transition group-hover:rotate-45">
+                  <ArrowUpRight className="size-5" />
+                </span>
+                <Icon className="size-14 text-accent" />
+                <h3 className="mt-8 mb-1 text-xl text-ink-950 md:text-2xl">{title}</h3>
+                <p className="m-0 text-base text-ink-500">{text}</p>
+              </Link>
+            </li>
+          ))}
+        </Grid>
+      </Section>
+
+      {/* ───── 상담 안내 ───── */}
+      <section className="pb-16 md:pb-24">
+        <div className="container-site">
+          <div className="relative isolate overflow-hidden rounded-card bg-ink-950 px-6 py-12 text-white md:px-14 md:py-16">
+            <div aria-hidden="true" className="absolute -top-32 -right-24 -z-10 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/55%),transparent)]" />
+            <div aria-hidden="true" className="absolute -bottom-40 left-1/3 -z-10 size-[24rem] rounded-full bg-[radial-gradient(closest-side,rgb(55_241_106/18%),transparent)]" />
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 className="m-0 text-3xl text-white md:text-5xl">지금 견적, 다시 ON.</h2>
+                <p className="mt-3 mb-0 text-lg text-white/70">
+                  {settings.contactHours || '24시간 문의 가능'}
+                  {settings.phone ? ` · ${settings.phone}` : ''}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <ButtonLink href="/inquiry" size="lg">
+                  무료 견적 받기
+                </ButtonLink>
+                {settings.kakaoChannelUrl ? (
+                  <ButtonLink href={settings.kakaoChannelUrl} variant="kakao" size="lg" external>
+                    카톡 상담
+                  </ButtonLink>
+                ) : tel ? (
+                  <ButtonLink href={`tel:${tel}`} variant="ghost-light" size="lg">
+                    전화 상담
+                  </ButtonLink>
+                ) : null}
+              </div>
             </div>
-          </div>
-          <div className="actions">
-            <Link href="/inquiry" className="btn btn-neon btn-lg">
-              무료 견적 받기
-            </Link>
-            {settings.kakaoChannelUrl ? (
-              <a href={settings.kakaoChannelUrl} className="btn btn-kakao btn-lg" target="_blank" rel="noopener noreferrer">
-                카톡 상담
-              </a>
-            ) : tel ? (
-              <a href={`tel:${tel}`} className="btn btn-ghost-light btn-lg">
-                전화 상담
-              </a>
-            ) : null}
           </div>
         </div>
       </section>

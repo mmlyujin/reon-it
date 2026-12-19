@@ -24,7 +24,7 @@ export default async function InquiryCompletePage() {
         title="견적 신청 완료"
         crumbs={[{ label: '홈', href: '/' }, { label: '견적 신청', href: '/inquiry' }, { label: '접수 완료' }]}
       />
-      <div className="container">
+      <div className="container-site">
         <div className="form-done" role="status">
           <h2>신청이 접수되었어요</h2>
           <p>{rules.completionMessage}</p>

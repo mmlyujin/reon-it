@@ -22,12 +22,12 @@ export default async function PricesPage({ searchParams }: Props) {
             모델명 검색
           </label>
           <input id="prices-search" name="q" type="search" defaultValue={query} placeholder="모델명을 입력하세요 (예: 그램 15)" autoComplete="off" />
-          <button type="submit" className="btn btn-neon">
+          <button type="submit" className="btn btn-primary">
             검색
           </button>
         </form>
       </PageHead>
-      <div className="container">
+      <div className="container-site">
         <div className="section--tight">
           <Placeholder>{query ? `'${query}' 검색 결과가 들어갈 자리예요. (단가표 기능 개발 예정)` : '단가표 목록이 들어갈 자리예요. (단가표 기능 개발 예정)'}</Placeholder>
         </div>

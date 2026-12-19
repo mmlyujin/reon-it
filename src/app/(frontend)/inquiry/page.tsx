@@ -17,7 +17,7 @@ export default async function InquiryPage({ searchParams }: Props) {
   return (
     <>
       <PageHead title="견적 신청" description="모델명과 사진을 보내주시면 예상 매입가를 빠르게 안내해 드려요." />
-      <div className="container">
+      <div className="container-site">
         <InquiryForm
           rules={rules}
           defaultType={type === 'business' ? 'business' : 'personal'}

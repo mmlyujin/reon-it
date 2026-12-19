@@ -874,7 +874,7 @@ export interface SiteSetting {
   id: number;
   siteName: string;
   /**
-   * 상단·하단이 어두운 바탕이라 밝은 글자 로고를 올려주세요. 비우면 기본 로고를 써요.
+   * 상단 흰 바탕에 쓰는 진한 글자 로고예요. 비우면 기본 로고를 써요.
    */
   logo?: (number | null) | Media;
   phone?: string | null;

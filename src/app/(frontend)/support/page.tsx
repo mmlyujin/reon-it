@@ -9,7 +9,7 @@ export default function SupportPage() {
   return (
     <>
       <PageHead title="고객센터" description="궁금한 점을 확인하세요." />
-      <div className="container">
+      <div className="container-site">
         <ul className="card-grid">
           <li className="card">
             <h3><Link href="/support/notices">공지사항</Link></h3>

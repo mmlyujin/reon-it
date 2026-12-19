@@ -1,50 +1,89 @@
 import Link from 'next/link'
 
+import { GlassBackdrop } from './ui/GlassBackdrop'
+import { cn } from './ui/cn'
+
 type Crumb = { label: string; href?: string }
 
 type Props = {
   title: string
   description?: string
-  /** light: 밝은 바탕(기본) · dark: 어두운 바탕 가운데 정렬 · photo: 사진 위 글자 */
-  variant?: 'light' | 'dark' | 'photo'
-  /** 홈 › … › 현재 페이지. 비우면 '홈 › 제목' */
+  /**
+   * light: 왼쪽 정렬 + 목차 탭 (기본)
+   * center(=dark): 가운데 정렬, 검색창 등을 아래에 둘 때
+   * photo: 사진 위 글자 (사진 없으면 진한 남색 바탕)
+   */
+  variant?: 'light' | 'center' | 'dark' | 'photo'
   crumbs?: Crumb[]
-  /** 밝은형 아래 목차 탭 */
   tabs?: { label: string; href: string }[]
-  /** 사진형 배경 사진 주소 (없으면 어두운 바탕) */
   imageUrl?: string | null
-  /** 제목 아래 추가 내용 (검색창, 버튼 등) */
   children?: React.ReactNode
 }
 
-/** 서브 페이지 첫 화면 — 페이지 성격에 따라 세 가지 모양 */
+/** 서브 페이지 첫 화면 — 모든 서브 페이지가 이 틀을 써서 같은 레이아웃을 가져요 */
 export function PageHead({ title, description, variant = 'light', crumbs, tabs, imageUrl, children }: Props) {
   const trail: Crumb[] = crumbs ?? [{ label: '홈', href: '/' }, { label: title }]
-  const noTabs = variant === 'light' && (!tabs || tabs.length === 0)
+  const v = variant === 'dark' ? 'center' : variant
+  const onPhoto = v === 'photo'
 
   return (
-    <section className={`hero-sub hero-sub--${variant}${noTabs ? ' hero-sub--notabs' : ''}`}>
-      {variant === 'photo' && imageUrl && (
-        // 관리자 화면에서 바꾸는 사진이라 크기가 정해져 있지 않아 일반 img를 써요
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="hero-sub__bg" src={imageUrl} alt="" />
+    <section
+      className={cn(
+        'relative isolate overflow-hidden',
+        onPhoto ? 'bg-ink-950 text-white' : 'bg-gradient-to-b from-ice via-[#f4f8ff] to-white',
       )}
-      <div className="container">
-        <p className="crumbs">
+    >
+      {onPhoto ? (
+        <>
+          {imageUrl && (
+            // 관리자 화면에서 바꾸는 사진이라 크기가 정해져 있지 않아 일반 img를 써요
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={imageUrl} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+          )}
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/90 via-ink-950/60 to-ink-950/20" />
+        </>
+      ) : (
+        <GlassBackdrop className="-z-10" ring={false} />
+      )}
+
+      <div
+        className={cn(
+          'container-site pt-12 md:pt-20',
+          tabs && tabs.length > 0 ? 'pb-0' : 'pb-14 md:pb-20',
+          v === 'center' && 'flex flex-col items-center text-center',
+          onPhoto && 'flex min-h-[26rem] flex-col justify-center',
+        )}
+      >
+        <nav aria-label="현재 위치" className={cn('mb-4 text-sm', onPhoto ? 'text-white/70' : 'text-ink-500')}>
           {trail.map((c, i) => (
             <span key={`${c.label}-${i}`}>
-              {i > 0 && ' › '}
-              {i === trail.length - 1 ? <strong>{c.label}</strong> : c.href ? <Link href={c.href}>{c.label}</Link> : c.label}
+              {i > 0 && <span className="mx-1.5">›</span>}
+              {i === trail.length - 1 ? (
+                <strong className={onPhoto ? 'text-white' : 'text-ink-950'}>{c.label}</strong>
+              ) : c.href ? (
+                <Link href={c.href} className="text-inherit no-underline hover:underline">
+                  {c.label}
+                </Link>
+              ) : (
+                c.label
+              )}
             </span>
           ))}
-        </p>
-        <h1>{title}</h1>
-        {description && <p className="hero-sub__desc">{description}</p>}
-        {children}
-        {variant === 'light' && tabs && tabs.length > 0 && (
-          <nav className="hero-tabs" aria-label={`${title} 목차`}>
+        </nav>
+        <h1 className={cn('m-0 text-4xl md:text-5xl lg:text-6xl', onPhoto && 'text-white')}>{title}</h1>
+        {description && (
+          <p className={cn('mt-4 mb-0 max-w-2xl text-lg md:text-xl', onPhoto ? 'text-white/80' : 'text-ink-500')}>{description}</p>
+        )}
+        {children && <div className={cn('mt-8 w-full', v === 'center' && 'max-w-2xl')}>{children}</div>}
+
+        {tabs && tabs.length > 0 && (
+          <nav aria-label={`${title} 목차`} className="-mx-1 mt-10 flex gap-1 overflow-x-auto pb-6 md:mt-14">
             {tabs.map((t) => (
-              <a key={t.href} href={t.href}>
+              <a
+                key={t.href}
+                href={t.href}
+                className="shrink-0 rounded-full border border-line bg-white/80 px-5 py-2.5 text-base font-semibold text-ink-900 no-underline backdrop-blur hover:border-ink-950"
+              >
                 {t.label}
               </a>
             ))}
