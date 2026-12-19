@@ -1,6 +1,5 @@
 import Link from 'next/link'
 
-import { GlassBackdrop } from './ui/GlassBackdrop'
 import { cn } from './ui/cn'
 
 type Crumb = { label: string; href?: string }
@@ -29,8 +28,8 @@ export function PageHead({ title, description, variant = 'light', crumbs, tabs, 
   return (
     <section
       className={cn(
-        'relative isolate -mt-18 overflow-hidden md:-mt-20',
-        onPhoto ? 'bg-ink-950 text-white' : 'bg-gradient-to-b from-ice via-[#f4f8ff] to-white',
+        'relative isolate -mt-20 overflow-hidden md:-mt-24',
+        onPhoto ? 'bg-ink-950 text-white' : 'border-b border-line bg-mist',
       )}
     >
       {onPhoto ? (
@@ -40,15 +39,13 @@ export function PageHead({ title, description, variant = 'light', crumbs, tabs, 
             // eslint-disable-next-line @next/next/no-img-element
             <img src={imageUrl} alt="" className="absolute inset-0 -z-10 size-full object-cover" />
           )}
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink-950/90 via-ink-950/60 to-ink-950/20" />
+          <div className="absolute inset-0 -z-10 bg-ink-950/70" />
         </>
-      ) : (
-        <GlassBackdrop className="-z-10" ring={false} />
-      )}
+      ) : null}
 
       <div
         className={cn(
-          'container-site pt-30 md:pt-40',
+          'container-site pt-32 md:pt-44',
           tabs && tabs.length > 0 ? 'pb-0' : 'pb-14 md:pb-20',
           v === 'center' && 'flex flex-col items-center text-center',
           onPhoto && 'flex min-h-[30rem] flex-col justify-center',
@@ -82,7 +79,7 @@ export function PageHead({ title, description, variant = 'light', crumbs, tabs, 
               <a
                 key={t.href}
                 href={t.href}
-                className="shrink-0 rounded-full border border-line bg-white/80 px-5 py-2.5 text-base font-semibold text-ink-900 no-underline backdrop-blur hover:border-ink-950"
+                className="shrink-0 rounded-full border border-line bg-white px-5 py-2.5 text-base font-semibold text-ink-900 no-underline hover:border-ink-950"
               >
                 {t.label}
               </a>
@@ -91,6 +88,18 @@ export function PageHead({ title, description, variant = 'light', crumbs, tabs, 
         )}
       </div>
     </section>
+  )
+}
+
+/**
+ * 서브 페이지 본문 틀 — 첫 화면과 본문 사이, 본문과 하단 사이에 같은 여백을 둬요.
+ * 안쪽 첫·마지막 구역의 자체 여백은 겹치지 않게 없애요.
+ */
+export function PageBody({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={cn('container-site py-16 md:py-24 [&>:first-child]:pt-0 [&>:last-child]:pb-0', className)}>
+      {children}
+    </div>
   )
 }
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { InquiryForm } from '@/components/inquiry/InquiryForm'
-import { PageHead } from '@/components/PageHead'
+import { PageBody, PageHead } from '@/components/PageHead'
 import type { Media } from '@/payload-types'
 import { getInquiryFormRules, getSiteSettings } from '@/lib/payload'
 
@@ -34,7 +34,7 @@ export default async function BusinessPage() {
           대량 매입 문의
         </a>
       </PageHead>
-      <div className="container-site">
+      <PageBody>
         <section className="section">
           <ul className="card-grid">
             {POINTS.map((p) => (
@@ -49,7 +49,7 @@ export default async function BusinessPage() {
           <h2 id="business-form-title">대량 매입 문의</h2>
           <InquiryForm rules={rules} defaultType="business" lockType />
         </section>
-      </div>
+      </PageBody>
     </>
   )
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { PageHead } from '@/components/PageHead'
+import { PageBody, PageHead } from '@/components/PageHead'
 import { getInquiryFormRules, getSiteSettings } from '@/lib/payload'
 
 /*
@@ -24,7 +24,7 @@ export default async function InquiryCompletePage() {
         title="견적 신청 완료"
         crumbs={[{ label: '홈', href: '/' }, { label: '견적 신청', href: '/inquiry' }, { label: '접수 완료' }]}
       />
-      <div className="container-site">
+      <PageBody>
         <div className="form-done" role="status">
           <h2>신청이 접수되었어요</h2>
           <p>{rules.completionMessage}</p>
@@ -47,7 +47,7 @@ export default async function InquiryCompletePage() {
             )}
           </div>
         </div>
-      </div>
+      </PageBody>
     </>
   )
 }

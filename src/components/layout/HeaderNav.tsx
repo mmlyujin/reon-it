@@ -16,12 +16,13 @@ const isActive = (pathname: string, href: string) => (href === '/' ? pathname ==
  */
 export function HeaderNav({ items }: { items: MenuItem[] }) {
   const pathname = usePathname()
+  // 글자만 있는 메뉴 — 마우스를 올리거나 현재 페이지면 진하게 + 밑줄
   const pill =
-    'flex h-11 items-center gap-1 rounded-full px-5 text-base font-semibold text-ink-900 no-underline transition-colors hover:bg-ice data-popup-open:bg-ice'
+    'relative flex h-11 items-center px-4 text-lg font-semibold text-ink-700 no-underline transition-colors hover:text-ink-950 data-popup-open:text-ink-950 xl:px-5'
 
   return (
     <NavigationMenu.Root className="hidden lg:block">
-      <NavigationMenu.List className="flex items-center gap-0.5 rounded-full border border-line bg-white/90 p-1 shadow-soft backdrop-blur">
+      <NavigationMenu.List className="flex items-center gap-2 xl:gap-4">
         {items.map((item) => {
           const active = isActive(pathname, item.href)
           if (!item.children?.length) {
@@ -29,7 +30,7 @@ export function HeaderNav({ items }: { items: MenuItem[] }) {
               <NavigationMenu.Item key={item.href}>
                 <NavigationMenu.Link
                   render={<NextLink href={item.href} />}
-                  className={cn(pill, active && 'bg-ice text-accent-700')}
+                  className={cn(pill, active && 'text-ink-950 after:absolute after:inset-x-4 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-go xl:after:inset-x-5')}
                   aria-current={active ? 'page' : undefined}
                 >
                   {item.label}
@@ -39,20 +40,15 @@ export function HeaderNav({ items }: { items: MenuItem[] }) {
           }
           return (
             <NavigationMenu.Item key={item.href}>
-              <NavigationMenu.Trigger className={cn(pill, 'cursor-pointer border-0 bg-transparent', active && 'bg-ice text-accent-700')}>
+              <NavigationMenu.Trigger className={cn(pill, 'cursor-pointer border-0 bg-transparent', active && 'text-ink-950 after:absolute after:inset-x-4 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-go xl:after:inset-x-5')}>
                 {item.label}
-                <NavigationMenu.Icon className="transition-transform duration-200 data-popup-open:rotate-180">
-                  <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <path d="M12 6H4l4 4.5z" />
-                  </svg>
-                </NavigationMenu.Icon>
               </NavigationMenu.Trigger>
               <NavigationMenu.Content className="w-max min-w-56 p-2 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0">
                 <ul className="m-0 grid list-none gap-0.5 p-0">
                   <li>
                     <NavigationMenu.Link
                       render={<NextLink href={item.href} />}
-                      className="block rounded-xl px-4 py-3 text-base font-bold text-ink-950 no-underline hover:bg-ice"
+                      className="block rounded-xl px-4 py-3 text-base font-bold text-ink-950 no-underline hover:bg-mist"
                     >
                       {item.label} 전체
                     </NavigationMenu.Link>
@@ -61,7 +57,7 @@ export function HeaderNav({ items }: { items: MenuItem[] }) {
                     <li key={child.href}>
                       <NavigationMenu.Link
                         render={<NextLink href={child.href} />}
-                        className="block rounded-xl px-4 py-3 text-base text-ink-700 no-underline hover:bg-ice hover:text-ink-950"
+                        className="block rounded-xl px-4 py-3 text-base text-ink-700 no-underline hover:bg-mist hover:text-ink-950"
                       >
                         {child.label}
                       </NavigationMenu.Link>

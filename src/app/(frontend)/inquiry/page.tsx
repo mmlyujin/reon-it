@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { InquiryForm } from '@/components/inquiry/InquiryForm'
-import { PageHead } from '@/components/PageHead'
+import { PageBody, PageHead } from '@/components/PageHead'
 import { getInquiryFormRules } from '@/lib/payload'
 
 export const metadata: Metadata = {
@@ -17,13 +17,13 @@ export default async function InquiryPage({ searchParams }: Props) {
   return (
     <>
       <PageHead title="견적 신청" description="모델명과 사진을 보내주시면 예상 매입가를 빠르게 안내해 드려요." />
-      <div className="container-site">
+      <PageBody>
         <InquiryForm
           rules={rules}
           defaultType={type === 'business' ? 'business' : 'personal'}
           defaultModel={typeof model === 'string' ? model.slice(0, 100) : ''}
         />
-      </div>
+      </PageBody>
     </>
   )
 }

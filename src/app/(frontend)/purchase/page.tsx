@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-import { PageHead } from '@/components/PageHead'
+import { PageBody, PageHead } from '@/components/PageHead'
 
 export const metadata: Metadata = {
   title: '매입 안내',
@@ -49,7 +49,7 @@ export default function PurchasePage() {
           { label: '매입 불가 기준', href: '#rejection' },
         ]}
       />
-      <div className="container-site">
+      <PageBody>
         <section id="process" className="section" aria-labelledby="process-title">
           <h2 id="process-title">매입 절차</h2>
           <ol className="steps">
@@ -109,7 +109,7 @@ export default function PurchasePage() {
             지금 견적 신청하기
           </Link>
         </p>
-      </div>
+      </PageBody>
     </>
   )
 }

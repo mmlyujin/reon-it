@@ -26,8 +26,8 @@
   --color-line-strong: #c3cddb;
 
   /* 바탕 (하늘빛) */
-  --color-mist: #f5f8fd; /* 섹션 회색 대신 */
-  --color-ice: #eaf2ff; /* 카드·아이콘 바탕 */
+  --color-mist: #f5f6f8; /* 섹션 바탕 (거의 무채색) */
+  --color-ice: #eef1f5; /* 카드·아이콘 바탕 */
   --color-sky: #d7e7ff;
   --color-accent: #2f6bff; /* 작은 제목·링크 */
   --color-accent-700: #1f4fd1;
@@ -63,7 +63,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 112px;
   }
 
   body {

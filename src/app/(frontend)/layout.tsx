@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           본문 바로가기
         </a>
         <SiteHeader />
-        <main id="main" className="pt-18 md:pt-20">{children}</main>
+        <main id="main" className="pt-20 md:pt-24">{children}</main>
         <SiteFooter />
         <QuickMenu />
         <RevealObserver />

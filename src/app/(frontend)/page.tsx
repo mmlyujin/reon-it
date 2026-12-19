@@ -65,9 +65,9 @@ export default async function HomePage() {
   return (
     <>
       {/* ───── 첫 화면 ───── */}
-      <section className="relative isolate -mt-18 overflow-hidden bg-gradient-to-b from-ice via-[#f3f8ff] to-white md:-mt-20">
+      <section className="relative isolate -mt-20 overflow-hidden bg-white md:-mt-20">
         <GlassBackdrop className="-z-10" />
-        <div className="container-site flex min-h-[38rem] flex-col justify-center pt-34 pb-32 md:min-h-[46rem] md:pt-44 md:pb-40">
+        <div className="container-site flex min-h-[38rem] flex-col justify-center pt-36 pb-32 md:min-h-[46rem] md:pt-48 md:pb-40">
           <p className="mb-5 text-sm font-bold tracking-[0.2em] text-accent">RE:ON · 다시 켜다</p>
           <h1 className="m-0 text-5xl leading-[1.1] md:text-7xl">
             멈춘 노트북에
@@ -94,7 +94,7 @@ export default async function HomePage() {
       {/* ───── 시세 바로 검색 (첫 화면에 걸쳐 떠 있는 카드) ───── */}
       <div className="relative z-10 -mt-20 md:-mt-24">
         <div className="container-site">
-          <div className="grid grid-cols-1 gap-5 rounded-card border border-white bg-white/90 p-6 shadow-float backdrop-blur-xl md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-8">
+          <div className="grid grid-cols-1 gap-5 rounded-card border border-line bg-white p-6 shadow-soft md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:p-8">
             <div>
               <h2 className="m-0 text-2xl">예상 매입가 바로 확인</h2>
               <p className="mt-1 mb-0 text-base text-ink-500">모델명 일부만 입력해도 돼요</p>
@@ -120,9 +120,9 @@ export default async function HomePage() {
             <li key={title} className="reveal" style={{ transitionDelay: `${i * 0.06}s` }}>
               <Link
                 href={href}
-                className="group flex h-full flex-col rounded-card border border-line bg-white p-4 no-underline transition hover:-translate-y-1 hover:border-sky hover:shadow-float md:p-6"
+                className="group flex h-full flex-col rounded-card border border-line bg-white p-4 no-underline transition hover:-translate-y-1 hover:border-ink-950 md:p-6"
               >
-                <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-gradient-to-br from-ice to-white">
+                <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-mist">
                   {image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={image} alt="" className="max-h-[85%] w-auto object-contain" />
@@ -226,7 +226,7 @@ export default async function HomePage() {
             <li key={title} className="reveal">
               <Link
                 href={href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-card bg-gradient-to-br from-ice via-[#f2f7ff] to-white p-7 no-underline transition hover:shadow-float md:p-8"
+                className="group relative flex h-full flex-col overflow-hidden rounded-card bg-mist p-7 no-underline transition hover:bg-ice md:p-8"
               >
                 <span className="absolute top-6 right-6 flex size-11 items-center justify-center rounded-full bg-accent text-white transition group-hover:rotate-45">
                   <ArrowUpRight className="size-5" />
@@ -244,8 +244,6 @@ export default async function HomePage() {
       <section className="pb-16 md:pb-24">
         <div className="container-site">
           <div className="relative isolate overflow-hidden rounded-card bg-ink-950 px-6 py-12 text-white md:px-14 md:py-16">
-            <div aria-hidden="true" className="absolute -top-32 -right-24 -z-10 size-[28rem] rounded-full bg-[radial-gradient(closest-side,rgb(47_107_255/55%),transparent)]" />
-            <div aria-hidden="true" className="absolute -bottom-40 left-1/3 -z-10 size-[24rem] rounded-full bg-[radial-gradient(closest-side,rgb(55_241_106/18%),transparent)]" />
             <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <h2 className="m-0 text-3xl text-white md:text-5xl">지금 견적, 다시 ON.</h2>
