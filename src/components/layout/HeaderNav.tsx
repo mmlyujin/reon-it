@@ -16,9 +16,12 @@ const isActive = (pathname: string, href: string) => (href === '/' ? pathname ==
  */
 export function HeaderNav({ items }: { items: MenuItem[] }) {
   const pathname = usePathname()
-  // 글자만 있는 메뉴 — 마우스를 올리거나 현재 페이지면 진하게 + 밑줄
+  // 글자만 있는 메뉴 — 마우스를 올리면 진해지고 초록 밑줄이 펼쳐져요. 현재 페이지는 밑줄이 늘 보여요.
+  // 어두운 첫 화면 위(상단 data-tone=dark)에서는 흰 글자로 바뀌어요.
   const pill =
-    'relative flex h-11 items-center px-4 text-lg font-semibold text-ink-700 no-underline transition-colors hover:text-ink-950 data-popup-open:text-ink-950 xl:px-5'
+    'relative flex h-11 items-center px-4 text-lg font-semibold text-ink-500 no-underline transition-colors duration-200 hover:text-ink-950 data-popup-open:text-ink-950 ' +
+    'after:absolute after:inset-x-4 after:bottom-0 after:h-[3px] after:origin-left after:scale-x-0 after:rounded-full after:bg-go after:transition-transform after:duration-300 hover:after:scale-x-100 data-popup-open:after:scale-x-100 ' +
+    'group-data-[tone=dark]/header:text-white/75 group-data-[tone=dark]/header:hover:text-white xl:px-5 xl:after:inset-x-5'
 
   return (
     <NavigationMenu.Root className="hidden lg:block">
@@ -30,7 +33,7 @@ export function HeaderNav({ items }: { items: MenuItem[] }) {
               <NavigationMenu.Item key={item.href}>
                 <NavigationMenu.Link
                   render={<NextLink href={item.href} />}
-                  className={cn(pill, active && 'text-ink-950 after:absolute after:inset-x-4 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-go xl:after:inset-x-5')}
+                  className={cn(pill, active && 'text-ink-950 after:scale-x-100 group-data-[tone=dark]/header:text-white')}
                   aria-current={active ? 'page' : undefined}
                 >
                   {item.label}
@@ -40,7 +43,7 @@ export function HeaderNav({ items }: { items: MenuItem[] }) {
           }
           return (
             <NavigationMenu.Item key={item.href}>
-              <NavigationMenu.Trigger className={cn(pill, 'cursor-pointer border-0 bg-transparent', active && 'text-ink-950 after:absolute after:inset-x-4 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-go xl:after:inset-x-5')}>
+              <NavigationMenu.Trigger className={cn(pill, 'cursor-pointer border-0 bg-transparent', active && 'text-ink-950 after:scale-x-100 group-data-[tone=dark]/header:text-white')}>
                 {item.label}
               </NavigationMenu.Trigger>
               <NavigationMenu.Content className="w-max min-w-56 p-2 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0">

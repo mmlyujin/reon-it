@@ -30,7 +30,17 @@ export async function SiteHeader() {
             alt={logo?.alt || settings.siteName}
             width={522}
             height={160}
-            className="h-9 w-auto md:h-10"
+            className="h-9 w-auto group-data-[tone=dark]/header:hidden md:h-10"
+          />
+          {/* 어두운 첫 화면 위에서 쓰는 밝은 글자 로고 */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/logo-dark-header.webp"
+            alt=""
+            aria-hidden="true"
+            width={418}
+            height={128}
+            className="hidden h-9 w-auto group-data-[tone=dark]/header:block md:h-10"
           />
         </Link>
 

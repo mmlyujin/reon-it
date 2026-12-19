@@ -27,6 +27,7 @@ export function PageHead({ title, description, variant = 'light', crumbs, tabs, 
 
   return (
     <section
+      data-header-tone={onPhoto ? 'dark' : undefined}
       className={cn(
         'relative isolate -mt-20 overflow-hidden md:-mt-24',
         onPhoto ? 'bg-ink-950 text-white' : 'border-b border-line bg-mist',

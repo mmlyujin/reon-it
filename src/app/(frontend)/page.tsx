@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { ButtonLink } from '@/components/ui/Button'
-import { GlassBackdrop } from '@/components/ui/GlassBackdrop'
+import { PowerOn } from '@/components/ui/PowerOn'
 import {
   ArrowUpRight,
   BoltIcon,
@@ -64,29 +64,37 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* ───── 첫 화면 ───── */}
-      <section className="relative isolate -mt-20 overflow-hidden bg-white md:-mt-20">
-        <GlassBackdrop className="-z-10" />
-        <div className="container-site flex min-h-[38rem] flex-col justify-center pt-36 pb-32 md:min-h-[46rem] md:pt-48 md:pb-40">
-          <p className="mb-5 text-sm font-bold tracking-[0.2em] text-accent">RE:ON · 다시 켜다</p>
-          <h1 className="m-0 text-5xl leading-[1.1] md:text-7xl">
-            멈춘 노트북에
-            <br />
-            <span className="mt-3 inline-block rounded-full bg-ink-950 px-5 pt-1 pb-2 text-white md:px-8 md:pb-3">
-              다시 <span className="text-go">전원</span>을.
-            </span>
-          </h1>
-          <p className="mt-7 mb-0 max-w-xl text-lg text-ink-700 md:text-xl">
-            서랍 속 노트북·태블릿·데스크톱, 고장 난 제품까지.
-            <br className="hidden sm:block" /> 실제 시세 기준으로 리온IT가 제값에 매입해요.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="/inquiry" size="lg">
-              무료 견적 받기
-            </ButtonLink>
-            <ButtonLink href="/prices" variant="outline" size="lg">
-              매입 시세 보기
-            </ButtonLink>
+      {/* ───── 첫 화면 ─────
+          화면 높이에 맞춰(노트북에서도 잘리지 않게) 글자와 전원 버튼을 좌우에 둬요 */}
+      <section className="relative -mt-20 bg-white md:-mt-24">
+        <div className="container-site grid min-h-[min(100svh,54rem)] items-center gap-10 pt-32 pb-32 md:pt-36 lg:grid-cols-[1.15fr_0.85fr] lg:pb-36">
+          <div>
+            <p className="anim-rise mb-5 text-sm font-bold tracking-[0.2em] text-accent" style={{ animationDelay: '0.05s' }}>
+              RE:ON · 다시 켜다
+            </p>
+            <h1 className="m-0 text-5xl leading-[1.1] md:text-6xl xl:text-7xl">
+              <span className="anim-rise block" style={{ animationDelay: '0.15s' }}>
+                멈춘 노트북에
+              </span>
+              <span className="anim-wipe mt-3 inline-block rounded-full bg-ink-950 px-5 pt-1 pb-2 text-white md:px-8 md:pb-3" style={{ animationDelay: '0.45s' }}>
+                다시 <span className="anim-text-on">전원</span>을.
+              </span>
+            </h1>
+            <p className="anim-rise mt-7 mb-0 max-w-xl text-lg text-ink-700 md:text-xl" style={{ animationDelay: '0.75s' }}>
+              서랍 속 노트북·태블릿·데스크톱, 고장 난 제품까지.
+              <br className="hidden sm:block" /> 실제 시세 기준으로 리온IT가 제값에 매입해요.
+            </p>
+            <div className="anim-rise mt-9 flex flex-wrap gap-3" style={{ animationDelay: '0.95s' }}>
+              <ButtonLink href="/inquiry" size="lg">
+                무료 견적 받기
+              </ButtonLink>
+              <ButtonLink href="/prices" variant="outline" size="lg">
+                매입 시세 보기
+              </ButtonLink>
+            </div>
+          </div>
+          <div className="hidden justify-center lg:flex">
+            <PowerOn className="aspect-square w-full max-w-[min(26rem,48svh)]" />
           </div>
         </div>
       </section>

@@ -314,18 +314,116 @@
     transform: none;
     transition: none;
   }
-  .glass-orb {
+  .anim-rise,
+  .anim-wipe,
+  .power-on {
     animation: none !important;
+  }
+  .anim-text-on {
+    animation: none !important;
+    color: var(--color-go);
+  }
+  .power-on__ring,
+  .power-on__bar {
+    animation: none !important;
+    stroke: var(--color-go);
+    stroke-dashoffset: 0;
   }
 }
 
-/* 첫 화면 장식: 유리처럼 반투명한 원과 빛 번짐 */
-@keyframes float-slow {
+/* ───── 첫 화면 애니메이션 ─────
+ * 글자: 아래에서 떠오름 → 검은 띠가 왼쪽부터 펼쳐짐 → 전원이 켜질 때 '전원' 글자에 초록 불
+ * 그래픽: 링 그리기(0.2s~) → 막대(1.2s~) → 불 켜짐(1.9s~) → 은은하게 숨쉬기 */
+.anim-rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-wipe {
+  animation: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.anim-text-on {
+  animation: text-on 0.7s linear 1.9s both;
+}
+
+.power-on__ring,
+.power-on__bar {
+  stroke: var(--color-ink-950);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.power-on__ring {
+  animation:
+    draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards,
+    light-on 0.7s linear 1.9s forwards;
+}
+.power-on__bar {
+  animation:
+    draw 0.5s cubic-bezier(0.65, 0, 0.35, 1) 1.25s forwards,
+    light-on 0.7s linear 1.9s forwards;
+}
+.power-on {
+  animation: breathe 3.6s ease-in-out 2.8s infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* 형광등처럼 두어 번 깜빡이며 켜져요 */
+@keyframes light-on {
+  0%,
+  30%,
+  50% {
+    stroke: var(--color-ink-950);
+    filter: none;
+  }
+  20%,
+  40%,
+  70%,
+  100% {
+    stroke: var(--color-go);
+    filter: drop-shadow(0 0 10px rgb(55 241 106 / 60%));
+  }
+}
+@keyframes text-on {
+  0%,
+  30%,
+  50% {
+    color: #fff;
+    text-shadow: none;
+  }
+  20%,
+  40%,
+  70%,
+  100% {
+    color: var(--color-go);
+    text-shadow: 0 0 18px rgb(55 241 106 / 55%);
+  }
+}
+@keyframes breathe {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    filter: drop-shadow(0 0 0 rgb(55 241 106 / 0%));
   }
   50% {
-    transform: translate3d(0, -14px, 0);
+    filter: drop-shadow(0 0 22px rgb(55 241 106 / 35%));
   }
 }
