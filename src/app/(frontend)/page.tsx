@@ -65,9 +65,9 @@ export default async function HomePage() {
   return (
     <>
       {/* ───── 첫 화면 ───── */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-ice via-[#f3f8ff] to-white">
+      <section className="relative isolate -mt-18 overflow-hidden bg-gradient-to-b from-ice via-[#f3f8ff] to-white md:-mt-20">
         <GlassBackdrop className="-z-10" />
-        <div className="container-site flex min-h-[34rem] flex-col justify-center pt-16 pb-32 md:min-h-[40rem] md:pt-24 md:pb-40">
+        <div className="container-site flex min-h-[38rem] flex-col justify-center pt-34 pb-32 md:min-h-[46rem] md:pt-44 md:pb-40">
           <p className="mb-5 text-sm font-bold tracking-[0.2em] text-accent">RE:ON · 다시 켜다</p>
           <h1 className="m-0 text-5xl leading-[1.1] md:text-7xl">
             멈춘 노트북에

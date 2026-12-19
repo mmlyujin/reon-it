@@ -29,7 +29,7 @@ export function PageHead({ title, description, variant = 'light', crumbs, tabs, 
   return (
     <section
       className={cn(
-        'relative isolate overflow-hidden',
+        'relative isolate -mt-18 overflow-hidden md:-mt-20',
         onPhoto ? 'bg-ink-950 text-white' : 'bg-gradient-to-b from-ice via-[#f4f8ff] to-white',
       )}
     >
@@ -48,10 +48,10 @@ export function PageHead({ title, description, variant = 'light', crumbs, tabs, 
 
       <div
         className={cn(
-          'container-site pt-12 md:pt-20',
+          'container-site pt-30 md:pt-40',
           tabs && tabs.length > 0 ? 'pb-0' : 'pb-14 md:pb-20',
           v === 'center' && 'flex flex-col items-center text-center',
-          onPhoto && 'flex min-h-[26rem] flex-col justify-center',
+          onPhoto && 'flex min-h-[30rem] flex-col justify-center',
         )}
       >
         <nav aria-label="현재 위치" className={cn('mb-4 text-sm', onPhoto ? 'text-white/70' : 'text-ink-500')}>
