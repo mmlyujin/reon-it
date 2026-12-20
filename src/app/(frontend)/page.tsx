@@ -19,7 +19,8 @@ import {
 } from '@/components/ui/Icons'
 import { Grid, MoreLink, Section, SectionHeader } from '@/components/ui/Section'
 import type { Media } from '@/payload-types'
-import { getLatestReviews, getSiteSettings } from '@/lib/payload'
+import { getHomeFaqs, getLatestReviews, getSiteSettings } from '@/lib/payload'
+import { FaqAccordion } from '@/components/home/FaqAccordion'
 
 /*
  * 홈 — 문구는 클라이언트 체크리스트 답변 기반 초안이에요. (리온IT 검토 후 확정)
@@ -51,6 +52,35 @@ const LINKS = [
   { title: '자주 묻는 질문', text: '매입 전에 궁금한 점을 확인하세요', href: '/support/faq', Icon: ChatIcon },
 ]
 
+/* 체크리스트 '고객에게 약속할 운영 원칙' 답변 */
+const PROMISES = [
+  { title: '실제 시세 기준', text: '중고 시장의 실제 시세를 바탕으로 합리적인 매입가를 정해요.' },
+  { title: '투명한 감가 안내', text: '금액이 달라지면 이유를 자세히 설명하고, 필요하면 사진도 보내드려요.' },
+  { title: '당일 정산', text: '검수 후 최종 금액에 동의하시면 당일 입금이 원칙이에요.' },
+  { title: '안전한 데이터 처리', text: '개인정보와 데이터는 저장장치 종류에 맞는 방식으로 삭제해요.' },
+  { title: '동의 없는 확정 없음', text: '고객 동의 없이 매입을 확정하지 않아요. 원하지 않으면 반송해 드려요.' },
+]
+
+/* 매입 브랜드 (상표 로고 대신 이름만 표시) */
+const BRANDS = ['삼성', 'LG', 'Apple', 'Lenovo', 'HP', 'Dell', 'ASUS', 'MSI', '한성컴퓨터', 'GIGABYTE', 'Microsoft', 'Acer']
+
+/* 관리자 화면에 FAQ가 아직 없을 때 보여줄 기본 질문 — 체크리스트 답변 기반 */
+const DEFAULT_FAQS = [
+  {
+    q: '고장 나거나 파손된 제품도 매입하나요?',
+    a: '네. 침수·고장 제품도 상태에 따라 따로 견적을 드려요.\n다만 분실·도난 의심 제품, 소유권 확인이 안 되는 제품, 계정·활성화 잠금을 풀 수 없는 제품, 안전상 위험이 있는 제품은 매입이 어려워요.',
+  },
+  {
+    q: '검수 후 금액이 달라지면 어떻게 되나요?',
+    a: '상담 때와 실제 상태가 다르면 감가 사유를 자세히 설명하고, 필요하면 사진도 보내드려요. 금액에 동의하지 않으시면 거래는 확정되지 않고 반송해 드려요.\n단순 변심이거나 처음 안내한 상태와 실제 상태가 다르면 반송 택배비는 고객 부담이며 점검비 1만 원이 있어요.',
+  },
+  { q: '입금은 언제 되나요?', a: '제품 검수 후 최종 매입가에 동의하시면 당일 입금이 원칙이에요.' },
+  {
+    q: '기기 안의 데이터는 어떻게 처리하나요?',
+    a: '저장장치 종류에 맞는 방식으로 삭제해요. 기업·학교·관공서는 실제 삭제 작업을 한 제품에 한해 데이터 삭제 확인서를 발급해 드려요.',
+  },
+]
+
 const formatDate = (iso?: string | null) => {
   if (!iso) return ''
   const d = new Date(iso)
@@ -58,7 +88,8 @@ const formatDate = (iso?: string | null) => {
 }
 
 export default async function HomePage() {
-  const [settings, reviews] = await Promise.all([getSiteSettings(), getLatestReviews(4)])
+  const [settings, reviews, cmsFaqs] = await Promise.all([getSiteSettings(), getLatestReviews(4), getHomeFaqs(4)])
+  const faqs = cmsFaqs.length > 0 ? cmsFaqs.map((f) => ({ q: f.question, a: f.answer })) : DEFAULT_FAQS
   const tel = settings.phone?.replace(/[^0-9]/g, '')
   const homeImage = typeof settings.homeImage === 'object' ? (settings.homeImage as Media | null) : null
 
@@ -156,6 +187,43 @@ export default async function HomePage() {
         </p>
       </Section>
 
+      {/* ───── 매입 브랜드 띠 (천천히 흐름) ───── */}
+      <section aria-label="매입 브랜드" className="overflow-hidden border-y border-line py-6 md:py-8">
+        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-12 pr-12 motion-reduce:animate-none md:gap-16 md:pr-16">
+          {[...BRANDS, ...BRANDS].map((b, i) => (
+            <span key={`${b}-${i}`} aria-hidden={i >= BRANDS.length} className="text-2xl font-bold whitespace-nowrap text-ink-400 md:text-3xl">
+              {b}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      {/* ───── 리온IT의 약속 ───── */}
+      <Section aria-labelledby="promise-title">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <p className="mb-3 text-sm font-bold tracking-wide text-accent">OUR PROMISE</p>
+            <h2 id="promise-title" className="m-0 text-3xl md:text-5xl">
+              리온IT가 지키는
+              <br />
+              다섯 가지 약속
+            </h2>
+            <p className="mt-5 mb-0 max-w-md text-lg text-ink-500">처음 파시는 분도 안심할 수 있도록, 모든 거래를 같은 원칙으로 진행해요.</p>
+          </div>
+          <ol className="m-0 list-none border-t border-ink-950 p-0">
+            {PROMISES.map((p, i) => (
+              <li key={p.title} className="reveal grid grid-cols-[3.5rem_1fr] gap-4 border-b border-line py-7 md:grid-cols-[5rem_1fr] md:py-9">
+                <span className="text-3xl font-bold text-accent md:text-4xl">0{i + 1}</span>
+                <div>
+                  <h3 className="m-0 text-xl md:text-2xl">{p.title}</h3>
+                  <p className="mt-2 mb-0 text-base text-ink-500 md:text-lg">{p.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
       {/* ───── 매입 방식 + 절차 ───── */}
       <Section tone="mist" aria-labelledby="methods-title">
         <SectionHeader
@@ -227,8 +295,26 @@ export default async function HomePage() {
         </Section>
       )}
 
+      {/* ───── 자주 묻는 질문 ───── */}
+      <Section tone="mist" aria-labelledby="faq-title">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div>
+            <p className="mb-3 text-sm font-bold tracking-wide text-accent">FAQ</p>
+            <h2 id="faq-title" className="m-0 text-3xl md:text-5xl">
+              팔기 전에
+              <br />
+              궁금하신 점
+            </h2>
+            <div className="mt-8">
+              <MoreLink href="/support/faq">질문 전체 보기</MoreLink>
+            </div>
+          </div>
+          <FaqAccordion items={faqs} />
+        </div>
+      </Section>
+
       {/* ───── 바로가기 3칸 ───── */}
-      <Section space="sm" className="pb-16 md:pb-24">
+      <Section>
         <Grid cols={3}>
           {LINKS.map(({ title, text, href, Icon }) => (
             <li key={title} className="reveal">

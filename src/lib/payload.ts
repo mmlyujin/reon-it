@@ -47,3 +47,16 @@ export const getLatestReviews = cache(async (limit = 4) => {
   })
   return res.docs
 })
+
+/** 홈에 보여줄 자주 묻는 질문 (게시된 것, 정렬 순서대로) */
+export const getHomeFaqs = cache(async (limit = 4) => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'faqs',
+    where: { isPublished: { equals: true } },
+    sort: 'sortOrder',
+    limit,
+    depth: 0,
+  })
+  return res.docs
+})
